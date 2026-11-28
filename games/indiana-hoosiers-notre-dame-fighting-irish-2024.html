@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,30 +165,12 @@ tbody tr:nth-child(even) {
     text-align: left;
 }
 
-.team-comparison td:first-child {
+.team-comparison td:nth-child(2) {
     font-weight: bold;
 }
 
 .player-name {
     font-weight: bold;
-}
-
-.coaches {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 20px;
-    border: 1px solid #ddd;
-    padding: 12px;
-}
-
-.coach {
-    text-align: center;
-}
-
-.coach strong {
-    display: block;
-    margin-bottom: 4px;
 }
 
 .footer {
@@ -249,10 +230,6 @@ tbody tr:nth-child(even) {
     th, td {
         padding: 4px 3px;
     }
-
-    .coaches {
-        grid-template-columns: 1fr;
-    }
 }
 </style>
 </head>
@@ -292,17 +269,6 @@ tbody tr:nth-child(even) {
 
 </div>
 
-<div class="coaches">
-    <div class="coach">
-        <strong>Indiana Hoosiers Coach</strong>
-        
-    </div>
-    <div class="coach">
-        <strong>Notre Dame Fighting Irish Coach</strong>
-        
-    </div>
-</div>
-
 <section class="section">
     <h3>Scoring Summary</h3>
     <table class="scoring-table">
@@ -311,15 +277,16 @@ tbody tr:nth-child(even) {
                 <th>Quarter</th>
                 <th>IU</th>
                 <th>ND</th>
+                <th>Team</th>
                 <th>Scoring Play</th>
             </tr>
         </thead>
         <tbody>
             <tr><td>Q1</td><td>0</td><td>7</td><td>ND</td><td>10:57 – Jeremiyah Love 98 Yd Run (Mitch Jeter Kick)</td></tr>
 <tr><td>Q2</td><td>0</td><td>14</td><td>ND</td><td>12:52 – Jayden Thomas 5 Yd pass from Riley Leonard (Mitch Jeter Kick)</td></tr>
-<tr><td>Q2</td><td>3</td><td>14</td><td>IU</td><td>3:26 – Nicolas Radicic 34 Yd Field Goal  </td></tr>
-<tr><td>Q2</td><td>3</td><td>17</td><td>ND</td><td>0:07 – Mitch Jeter 49 Yd Field Goal  </td></tr>
-<tr><td>Q3</td><td>3</td><td>20</td><td>ND</td><td>4:21 – Mitch Jeter 33 Yd Field Goal  </td></tr>
+<tr><td>Q2</td><td>3</td><td>14</td><td>IU</td><td>3:26 – Nicolas Radicic 34 Yd Field Goal</td></tr>
+<tr><td>Q2</td><td>3</td><td>17</td><td>ND</td><td>0:07 – Mitch Jeter 49 Yd Field Goal</td></tr>
+<tr><td>Q3</td><td>3</td><td>20</td><td>ND</td><td>4:21 – Mitch Jeter 33 Yd Field Goal</td></tr>
 <tr><td>Q4</td><td>3</td><td>27</td><td>ND</td><td>4:50 – Riley Leonard 1 Yd Run (Mitch Jeter Kick)</td></tr>
 <tr><td>Q4</td><td>11</td><td>27</td><td>IU</td><td>1:27 – Myles Price 7 Yd pass from Kurtis Rourke (Kurtis Rourke Pass to Elijah Sarratt for Two-Point Conversion)</td></tr>
 <tr><td>Q4</td><td>17</td><td>27</td><td>IU</td><td>0:25 – Omar Cooper Jr. 23 Yd pass from Kurtis Rourke (Two-Point Pass Conversion Failed)</td></tr>
@@ -329,6 +296,7 @@ tbody tr:nth-child(even) {
                 <th>Final</th>
                 <th>17</th>
                 <th>27</th>
+                <th></th>
                 <th></th>
             </tr>
         </tfoot>
@@ -340,8 +308,8 @@ tbody tr:nth-child(even) {
     <table class="team-comparison">
         <thead>
             <tr>
-                <th>Statistic</th>
                 <th>IU</th>
+                <th>Statistic</th>
                 <th>ND</th>
             </tr>
         </thead>
@@ -371,6 +339,7 @@ tbody tr:nth-child(even) {
         <thead>
             <tr>
                 <th>Player</th>
+                <th>Team</th>
                 <th>Cmp</th>
                 <th>Att</th>
                 <th>Yds</th>
@@ -381,7 +350,6 @@ tbody tr:nth-child(even) {
         </thead>
         <tbody>
             <tr><td>Kurtis Rourke</td><td>IU</td><td>20</td><td>33</td><td>215</td><td>2</td><td>1</td><td>62.1</td></tr>
-<tr><td> Team</td><td>IU</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>--</td></tr>
 <tr><td>Riley Leonard</td><td>ND</td><td>23</td><td>32</td><td>201</td><td>1</td><td>1</td><td>67.4</td></tr>
         </tbody>
     </table>
@@ -393,6 +361,7 @@ tbody tr:nth-child(even) {
         <thead>
             <tr>
                 <th>Player</th>
+                <th>Team</th>
                 <th>Att</th>
                 <th>Yds</th>
                 <th>Avg</th>
@@ -409,7 +378,6 @@ tbody tr:nth-child(even) {
 <tr><td>Jadarian Price</td><td>ND</td><td>11</td><td>32</td><td>2.9</td><td>0</td><td>20</td></tr>
 <tr><td>Riley Leonard</td><td>ND</td><td>11</td><td>30</td><td>2.7</td><td>1</td><td>8</td></tr>
 <tr><td>Aneyas Williams</td><td>ND</td><td>4</td><td>24</td><td>6.0</td><td>0</td><td>12</td></tr>
-<tr><td> Team</td><td>ND</td><td>1</td><td>-1</td><td>-1.0</td><td>0</td><td>0</td></tr>
         </tbody>
     </table>
 </section>
@@ -420,6 +388,7 @@ tbody tr:nth-child(even) {
         <thead>
             <tr>
                 <th>Player</th>
+                <th>Team</th>
                 <th>Rec</th>
                 <th>Yds</th>
                 <th>Avg</th>
