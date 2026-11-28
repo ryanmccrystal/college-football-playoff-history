@@ -206,6 +206,7 @@ def make_scoring_rows(data, away_abbr, away_color, home_color):
 
 
 
+
 def make_team_stats_rows(away, home):
     away_stats = {
         stat.get("name"): stat
@@ -219,25 +220,61 @@ def make_team_stats_rows(away, home):
 
     rows = []
 
-    # Combine interceptions and fumbles lost into one turnover row.
+    # Calculate turnovers.
     away_interceptions = int(away_stats.get("interceptions", {}).get("displayValue", 0))
     away_fumbles = int(away_stats.get("fumblesLost", {}).get("displayValue", 0))
 
     home_interceptions = int(home_stats.get("interceptions", {}).get("displayValue", 0))
     home_fumbles = int(home_stats.get("fumblesLost", {}).get("displayValue", 0))
 
-    away_turnovers = (
-        f"{away_interceptions + away_fumbles} "
-        f"({away_interceptions}-{away_fumbles})"
-    )
+    away_turnovers = f"{away_interceptions + away_fumbles} ({away_interceptions}-{away_fumbles})"
+    home_turnovers = f"{home_interceptions + home_fumbles} ({home_interceptions}-{home_fumbles})"
 
-    home_turnovers = (
-        f"{home_interceptions + home_fumbles} "
-        f"({home_interceptions}-{home_fumbles})"
-    )
+    # Calculate yards per play.
+    def get_yards_per_play(stats):
+        total_yards = float(
+            stats.get("totalYards", {}).get("displayValue", "0").replace(",", "")
+        )
+
+        completion_attempts = stats.get("completionAttempts", {}).get("displayValue", "0/0")
+        pass_attempts = int(completion_attempts.split("/")[-1])
+
+        rush_attempts = int(
+            stats.get("rushingAttempts", {}).get("displayValue", "0")
+        )
+
+        total_plays = pass_attempts + rush_attempts
+
+        if total_plays == 0:
+            return "0.0"
+
+        return f"{total_yards / total_plays:.1f}"
+
+    away_yards_per_play = get_yards_per_play(away_stats)
+    home_yards_per_play = get_yards_per_play(home_stats)
+
+    # Stats that should not appear in the comparison.
+    excluded_names = {
+        "interceptions",
+        "fumblesLost",
+        "turnovers",
+        "netPassingYards",
+        "completionAttempts",
+        "rushingYards",
+        "rushingAttempts",
+        "yardsPerRushAttempt",
+    }
+
+    excluded_labels = {
+        "Passing",
+        "Comp/Att",
+        "Rushing",
+        "Rushing Attempts",
+        "Yards per Rush",
+    }
 
     for name, away_stat in away_stats.items():
-        if name in ("interceptions", "fumblesLost", "turnovers"):
+        if name in excluded_names:
             continue
 
         home_stat = home_stats.get(name)
@@ -246,6 +283,10 @@ def make_team_stats_rows(away, home):
             continue
 
         label = away_stat.get("label", name)
+
+        if label in excluded_labels:
+            continue
+
         away_value = away_stat.get("displayValue", "")
         home_value = home_stat.get("displayValue", "")
 
@@ -257,6 +298,16 @@ def make_team_stats_rows(away, home):
             "</tr>"
         )
 
+        # Insert Yards/Play immediately after Total Yards.
+        if name == "totalYards":
+            rows.append(
+                "<tr>"
+                f"<td>{safe(away_yards_per_play)}</td>"
+                '<td class="stat-label">Yards/Play</td>'
+                f"<td>{safe(home_yards_per_play)}</td>"
+                "</tr>"
+            )
+
     # Add the combined turnover row.
     rows.append(
         "<tr>"
@@ -267,6 +318,7 @@ def make_team_stats_rows(away, home):
     )
 
     return "\n".join(rows)
+
 
 
 
