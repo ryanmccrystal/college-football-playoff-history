@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       espn_url:
-        description: "Paste the ESPN game URL"
+        description: "ESPN game URL"
         required: true
         type: string
 
@@ -23,16 +23,18 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
-      - name: Download game data
+      - name: Download game and generate box score
+        env:
+          ESPN_URL: ${{ inputs.espn_url }}
         run: |
-          python scripts/add_game.py "${{ inputs.espn_url }}"
+          python scripts/add_game.py "$ESPN_URL"
 
-      - name: Commit archived game data
+      - name: Commit archived game and box score
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/games/
-          git diff --cached --quiet || git commit -m "Add archived playoff game"
+          git add data/games/ games/
+          git diff --cached --quiet || git commit -m "Add playoff game"
           git push
