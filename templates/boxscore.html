@@ -14,169 +14,190 @@
 
 body {
     margin: 0;
-    padding: 20px 12px;
-    background: #f2f2f2;
-    color: #222;
+    padding: 18px 12px;
+    background: #fff;
+    color: #111;
     font-family: "Times New Roman", Times, serif;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .page {
     max-width: 1050px;
     margin: 0 auto;
-    background: white;
-    padding: 22px;
-    border: 1px solid #ccc;
+    background: #fff;
+    padding: 10px 18px 20px;
 }
 
-.site-header {
-    text-align: center;
-    border-bottom: 3px solid #172b45;
-    padding-bottom: 12px;
-    margin-bottom: 20px;
-}
-
-.site-header h1 {
-    color: #172b45;
-    font-size: 26px;
-    font-weight: normal;
-    margin: 0;
-}
-
-.site-header a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.site-header p {
-    margin: 6px 0 0;
-    color: #666;
-    font-size: 14px;
-}
-
-.game-heading {
-    text-align: center;
-    margin: 20px 0;
-}
-
-.game-heading .round {
-    color: #666;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.game-heading h2 {
-    font-size: 22px;
-    margin: 0;
-    font-weight: normal;
-}
-
-.game-heading .date {
-    margin-top: 7px;
-    color: #666;
-}
-
-.scoreboard {
+.game-header {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 22px 0;
-}
-
-.team-score {
-    border: 1px solid #ccc;
+    grid-template-columns: 150px 1fr 150px;
+    align-items: center;
     text-align: center;
-    padding: 15px 10px;
+    min-height: 135px;
+    margin-bottom: 18px;
 }
 
-.team-score img {
-    width: 65px;
-    height: 65px;
+.team-logo img {
+    width: 115px;
+    height: 105px;
     object-fit: contain;
-    display: block;
-    margin: 0 auto 8px;
 }
 
-.team-score .team-name {
-    font-size: 19px;
+.game-title {
+    font-size: 17px;
     font-weight: bold;
+    margin-bottom: 25px;
 }
 
-.team-score .record {
-    color: #666;
-    font-size: 13px;
-    margin-top: 3px;
-}
-
-.team-score .points {
-    font-size: 30px;
+.matchup {
+    font-size: 17px;
     font-weight: bold;
-    margin-top: 8px;
+    margin-bottom: 18px;
 }
 
-.section {
-    margin-top: 25px;
-}
-
-.section h3 {
-    background: #172b45;
-    color: white;
+.game-date {
     font-size: 16px;
-    font-weight: normal;
-    padding: 7px 10px;
-    margin: 0 0 10px;
 }
 
-table {
-    border-collapse: collapse;
+.coaches {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0 22px;
+    line-height: 1.5;
+}
+
+.coach-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.scoring-table {
     width: 100%;
-    margin-bottom: 16px;
-    font-size: 13px;
+    border-collapse: collapse;
+    margin: 0 0 22px;
+    font-size: 14px;
 }
 
-th {
-    background: #e8e8e8;
-    font-weight: bold;
+.scoring-table th {
+    font-weight: normal;
     text-align: center;
-    padding: 6px 5px;
-    border-bottom: 1px solid #aaa;
-}
-
-td {
-    padding: 5px;
-    border-bottom: 1px solid #ddd;
-    text-align: center;
-}
-
-td:first-child,
-th:first-child {
-    text-align: left;
-}
-
-tbody tr:nth-child(even) {
-    background: #f8f8f8;
+    padding: 4px 5px;
+    border-bottom: 1px solid #bbb;
 }
 
 .scoring-table td {
-    text-align: center;
+    padding: 3px 5px;
+    vertical-align: middle;
 }
 
-.scoring-table td:first-child {
+.scoring-table tbody tr:nth-child(even) {
+    background: #f7f7f7;
+}
+
+.scoring-table .quarter,
+.scoring-table .clock {
+    white-space: nowrap;
+    text-align: left;
+    width: 42px;
+}
+
+.scoring-table .scoring-team {
+    width: 65px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.scoring-table .play-description {
     text-align: left;
 }
 
-.team-comparison td:nth-child(2) {
-    font-weight: bold;
+.scoring-table .score {
+    width: 45px;
+    text-align: center;
 }
 
-.player-name {
-    font-weight: bold;
+.scoring-table .score-heading {
+    font-weight: normal;
+    font-size: 15px;
+}
+
+.team-statistics {
+    width: 440px;
+    max-width: 100%;
+    margin: 0 auto 26px;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 15px;
+}
+
+.team-statistics th {
+    padding: 4px 8px;
+    color: white;
+    font-weight: normal;
+}
+
+.team-statistics td {
+    padding: 3px 8px;
+    text-align: center;
+}
+
+.team-statistics .stat-label {
+    white-space: nowrap;
+    width: 45%;
+}
+
+.offense-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 14px;
+}
+
+.offense-section {
+    min-width: 0;
+}
+
+.team-section-title {
+    color: white;
+    padding: 3px 6px;
+    font-size: 15px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.player-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.player-table th {
+    font-weight: normal;
+    text-align: center;
+    padding: 3px 4px;
+    white-space: nowrap;
+}
+
+.player-table td {
+    padding: 3px 4px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.player-table th:first-child,
+.player-table td:first-child {
+    text-align: left;
+    white-space: normal;
 }
 
 .footer {
     border-top: 1px solid #ccc;
-    margin-top: 30px;
-    padding-top: 12px;
+    margin-top: 28px;
+    padding-top: 10px;
     text-align: center;
     color: #777;
     font-size: 12px;
@@ -184,7 +205,7 @@ tbody tr:nth-child(even) {
 
 .back-link {
     display: inline-block;
-    margin-top: 18px;
+    margin-top: 14px;
     color: #173b63;
     text-decoration: none;
 }
@@ -193,42 +214,82 @@ tbody tr:nth-child(even) {
     text-decoration: underline;
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 8px;
-    }
-
+@media (max-width: 700px) {
     .page {
-        padding: 12px;
+        padding: 8px 5px 16px;
     }
 
-    .site-header h1 {
-        font-size: 22px;
+    .game-header {
+        grid-template-columns: 75px 1fr 75px;
+        min-height: 105px;
     }
 
-    .scoreboard {
-        gap: 6px;
+    .team-logo img {
+        width: 70px;
+        height: 70px;
     }
 
-    .team-score img {
-        width: 48px;
-        height: 48px;
+    .game-title {
+        font-size: 14px;
+        margin-bottom: 14px;
     }
 
-    .team-score .team-name {
-        font-size: 16px;
+    .matchup {
+        font-size: 15px;
+        margin-bottom: 10px;
     }
 
-    .team-score .points {
-        font-size: 25px;
+    .game-date {
+        font-size: 13px;
     }
 
-    table {
+    .coaches {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .scoring-table {
         font-size: 11px;
     }
 
-    th, td {
-        padding: 4px 3px;
+    .scoring-table td {
+        padding: 3px 2px;
+    }
+
+    .scoring-table .scoring-team {
+        width: 48px;
+    }
+
+    .scoring-table .score {
+        width: 30px;
+    }
+
+    .team-statistics {
+        font-size: 13px;
+    }
+
+    .offense-grid {
+        column-gap: 8px;
+        row-gap: 12px;
+    }
+
+    .team-section-title {
+        font-size: 13px;
+    }
+
+    .player-table {
+        font-size: 11px;
+    }
+
+    .player-table th,
+    .player-table td {
+        padding: 3px 2px;
+    }
+}
+
+@media (max-width: 420px) {
+    .offense-grid {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -238,140 +299,201 @@ tbody tr:nth-child(even) {
 
 <div class="page">
 
-<header class="site-header">
-    <h1>
-        <a href="../index.html">College Football Playoff History</a>
-    </h1>
-    <p>Historical College Football Playoff Box Scores</p>
+<header class="game-header">
+
+    <div class="team-logo">
+        <img src="{{AWAY_LOGO}}" alt="{{AWAY_TEAM}} logo">
+    </div>
+
+    <div class="game-heading">
+        <div class="game-title">{{PLAYOFF_YEAR}} College Football Playoff</div>
+        <div class="matchup">{{GAME_TITLE}}</div>
+        <div class="game-date">{{GAME_DATE}}</div>
+    </div>
+
+    <div class="team-logo">
+        <img src="{{HOME_LOGO}}" alt="{{HOME_TEAM}} logo">
+    </div>
+
 </header>
 
-<div class="game-heading">
-    <div class="round">{{PLAYOFF_ROUND}}</div>
-    <h2>{{GAME_TITLE}}</h2>
-    <div class="date">{{GAME_DATE}} | {{GAME_BOWL}}</div>
-</div>
-
-<div class="scoreboard">
-
-    <div class="team-score" style="border-top: 5px solid {{AWAY_COLOR}};">
-        <img src="{{AWAY_LOGO}}" alt="{{AWAY_TEAM}} logo">
-        <div class="team-name">{{AWAY_TEAM}}</div>
-        <div class="record">{{AWAY_RECORD}}</div>
-        <div class="points">{{AWAY_SCORE}}</div>
+<div class="coaches">
+    <div class="coach-column">
+        <div>{{AWAY_ABBR}} &nbsp; HC: {{AWAY_COACH}}</div>
+        <div>{{HOME_ABBR}} &nbsp; HC: {{HOME_COACH}}</div>
     </div>
 
-    <div class="team-score" style="border-top: 5px solid {{HOME_COLOR}};">
-        <img src="{{HOME_LOGO}}" alt="{{HOME_TEAM}} logo">
-        <div class="team-name">{{HOME_TEAM}}</div>
-        <div class="record">{{HOME_RECORD}}</div>
-        <div class="points">{{HOME_SCORE}}</div>
+    <div class="coach-column">
+        <div>OC: {{AWAY_OC}}</div>
+        <div>OC: {{HOME_OC}}</div>
     </div>
 
+    <div class="coach-column">
+        <div>DC: {{AWAY_DC}}</div>
+        <div>DC: {{HOME_DC}}</div>
+    </div>
 </div>
 
-<section class="section">
-    <h3>Scoring Summary</h3>
-    <table class="scoring-table">
-        <thead>
-            <tr>
-                <th>Quarter</th>
-                <th>{{AWAY_ABBR}}</th>
-                <th>{{HOME_ABBR}}</th>
-                <th>Team</th>
-                <th>Scoring Play</th>
-            </tr>
-        </thead>
-        <tbody>
-            {{SCORING_ROWS}}
-        </tbody>
-        <tfoot>
-            <tr>
-                <th>Final</th>
-                <th>{{AWAY_SCORE}}</th>
-                <th>{{HOME_SCORE}}</th>
-                <th></th>
-                <th></th>
-            </tr>
-        </tfoot>
-    </table>
-</section>
+<table class="scoring-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th class="score-heading">{{AWAY_ABBR}}</th>
+            <th class="score-heading">{{HOME_ABBR}}</th>
+        </tr>
+    </thead>
 
-<section class="section">
-    <h3>Team Statistics</h3>
-    <table class="team-comparison">
-        <thead>
-            <tr>
-                <th>{{AWAY_ABBR}}</th>
-                <th>Statistic</th>
-                <th>{{HOME_ABBR}}</th>
-            </tr>
-        </thead>
-        <tbody>
-            {{TEAM_STATS_ROWS}}
-        </tbody>
-    </table>
-</section>
+    <tbody>
+        {{SCORING_ROWS}}
+    </tbody>
+</table>
 
-<section class="section">
-    <h3>Passing</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Player</th>
-                <th>Team</th>
-                <th>Cmp</th>
-                <th>Att</th>
-                <th>Yds</th>
-                <th>TD</th>
-                <th>INT</th>
-                <th>QBR</th>
-            </tr>
-        </thead>
-        <tbody>
-            {{PASSING_ROWS}}
-        </tbody>
-    </table>
-</section>
+<table class="team-statistics">
+    <thead>
+        <tr>
+            <th style="background:{{AWAY_COLOR}};">{{AWAY_ABBR}}</th>
+            <th></th>
+            <th style="background:{{HOME_COLOR}};">{{HOME_ABBR}}</th>
+        </tr>
+    </thead>
 
-<section class="section">
-    <h3>Rushing</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Player</th>
-                <th>Team</th>
-                <th>Att</th>
-                <th>Yds</th>
-                <th>Avg</th>
-                <th>TD</th>
-                <th>Long</th>
-            </tr>
-        </thead>
-        <tbody>
-            {{RUSHING_ROWS}}
-        </tbody>
-    </table>
-</section>
+    <tbody>
+        {{TEAM_STATS_ROWS}}
+    </tbody>
+</table>
 
-<section class="section">
-    <h3>Receiving</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Player</th>
-                <th>Team</th>
-                <th>Rec</th>
-                <th>Yds</th>
-                <th>Avg</th>
-                <th>TD</th>
-                <th>Long</th>
-            </tr>
-        </thead>
-        <tbody>
-            {{RECEIVING_ROWS}}
-        </tbody>
-    </table>
-</section>
+<div class="offense-grid">
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:{{AWAY_COLOR}};">
+            {{AWAY_TEAM}} Passing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Cmp-Att</th>
+                    <th>Comp%</th>
+                    <th>Yds</th>
+                    <th>TD-INT</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{AWAY_PASSING_ROWS}}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:{{HOME_COLOR}};">
+            {{HOME_TEAM}} Passing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Cmp-Att</th>
+                    <th>Comp%</th>
+                    <th>Yds</th>
+                    <th>TD-INT</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{HOME_PASSING_ROWS}}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:{{AWAY_COLOR}};">
+            {{AWAY_TEAM}} Rushing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Att</th>
+                    <th>Yards</th>
+                    <th>Yds/Att</th>
+                    <th>TD</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{AWAY_RUSHING_ROWS}}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:{{HOME_COLOR}};">
+            {{HOME_TEAM}} Rushing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Att</th>
+                    <th>Yards</th>
+                    <th>Yds/Att</th>
+                    <th>TD</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{HOME_RUSHING_ROWS}}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:{{AWAY_COLOR}};">
+            {{AWAY_TEAM}} Receiving
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Rec</th>
+                    <th>Yards</th>
+                    <th>TD</th>
+                    <th>Long</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{AWAY_RECEIVING_ROWS}}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:{{HOME_COLOR}};">
+            {{HOME_TEAM}} Receiving
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Rec</th>
+                    <th>Yards</th>
+                    <th>TD</th>
+                    <th>Long</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{HOME_RECEIVING_ROWS}}
+            </tbody>
+        </table>
+    </section>
+
+</div>
 
 <div class="footer">
     College Football Playoff History
