@@ -14,169 +14,190 @@
 
 body {
     margin: 0;
-    padding: 20px 12px;
-    background: #f2f2f2;
-    color: #222;
+    padding: 18px 12px;
+    background: #fff;
+    color: #111;
     font-family: "Times New Roman", Times, serif;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .page {
     max-width: 1050px;
     margin: 0 auto;
-    background: white;
-    padding: 22px;
-    border: 1px solid #ccc;
+    background: #fff;
+    padding: 10px 18px 20px;
 }
 
-.site-header {
-    text-align: center;
-    border-bottom: 3px solid #172b45;
-    padding-bottom: 12px;
-    margin-bottom: 20px;
-}
-
-.site-header h1 {
-    color: #172b45;
-    font-size: 26px;
-    font-weight: normal;
-    margin: 0;
-}
-
-.site-header a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.site-header p {
-    margin: 6px 0 0;
-    color: #666;
-    font-size: 14px;
-}
-
-.game-heading {
-    text-align: center;
-    margin: 20px 0;
-}
-
-.game-heading .round {
-    color: #666;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.game-heading h2 {
-    font-size: 22px;
-    margin: 0;
-    font-weight: normal;
-}
-
-.game-heading .date {
-    margin-top: 7px;
-    color: #666;
-}
-
-.scoreboard {
+.game-header {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 22px 0;
-}
-
-.team-score {
-    border: 1px solid #ccc;
+    grid-template-columns: 150px 1fr 150px;
+    align-items: center;
     text-align: center;
-    padding: 15px 10px;
+    min-height: 135px;
+    margin-bottom: 18px;
 }
 
-.team-score img {
-    width: 65px;
-    height: 65px;
+.team-logo img {
+    width: 115px;
+    height: 105px;
     object-fit: contain;
-    display: block;
-    margin: 0 auto 8px;
 }
 
-.team-score .team-name {
-    font-size: 19px;
+.game-title {
+    font-size: 17px;
     font-weight: bold;
+    margin-bottom: 25px;
 }
 
-.team-score .record {
-    color: #666;
-    font-size: 13px;
-    margin-top: 3px;
-}
-
-.team-score .points {
-    font-size: 30px;
+.matchup {
+    font-size: 17px;
     font-weight: bold;
-    margin-top: 8px;
+    margin-bottom: 18px;
 }
 
-.section {
-    margin-top: 25px;
-}
-
-.section h3 {
-    background: #172b45;
-    color: white;
+.game-date {
     font-size: 16px;
-    font-weight: normal;
-    padding: 7px 10px;
-    margin: 0 0 10px;
 }
 
-table {
-    border-collapse: collapse;
+.coaches {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0 22px;
+    line-height: 1.5;
+}
+
+.coach-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.scoring-table {
     width: 100%;
-    margin-bottom: 16px;
-    font-size: 13px;
+    border-collapse: collapse;
+    margin: 0 0 22px;
+    font-size: 14px;
 }
 
-th {
-    background: #e8e8e8;
-    font-weight: bold;
+.scoring-table th {
+    font-weight: normal;
     text-align: center;
-    padding: 6px 5px;
-    border-bottom: 1px solid #aaa;
-}
-
-td {
-    padding: 5px;
-    border-bottom: 1px solid #ddd;
-    text-align: center;
-}
-
-td:first-child,
-th:first-child {
-    text-align: left;
-}
-
-tbody tr:nth-child(even) {
-    background: #f8f8f8;
+    padding: 4px 5px;
+    border-bottom: 1px solid #bbb;
 }
 
 .scoring-table td {
-    text-align: center;
+    padding: 3px 5px;
+    vertical-align: middle;
 }
 
-.scoring-table td:first-child {
+.scoring-table tbody tr:nth-child(even) {
+    background: #f7f7f7;
+}
+
+.scoring-table .quarter,
+.scoring-table .clock {
+    white-space: nowrap;
+    text-align: left;
+    width: 42px;
+}
+
+.scoring-table .scoring-team {
+    width: 65px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.scoring-table .play-description {
     text-align: left;
 }
 
-.team-comparison td:nth-child(2) {
-    font-weight: bold;
+.scoring-table .score {
+    width: 45px;
+    text-align: center;
 }
 
-.player-name {
-    font-weight: bold;
+.scoring-table .score-heading {
+    font-weight: normal;
+    font-size: 15px;
+}
+
+.team-statistics {
+    width: 440px;
+    max-width: 100%;
+    margin: 0 auto 26px;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 15px;
+}
+
+.team-statistics th {
+    padding: 4px 8px;
+    color: white;
+    font-weight: normal;
+}
+
+.team-statistics td {
+    padding: 3px 8px;
+    text-align: center;
+}
+
+.team-statistics .stat-label {
+    white-space: nowrap;
+    width: 45%;
+}
+
+.offense-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 14px;
+}
+
+.offense-section {
+    min-width: 0;
+}
+
+.team-section-title {
+    color: white;
+    padding: 3px 6px;
+    font-size: 15px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.player-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.player-table th {
+    font-weight: normal;
+    text-align: center;
+    padding: 3px 4px;
+    white-space: nowrap;
+}
+
+.player-table td {
+    padding: 3px 4px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.player-table th:first-child,
+.player-table td:first-child {
+    text-align: left;
+    white-space: normal;
 }
 
 .footer {
     border-top: 1px solid #ccc;
-    margin-top: 30px;
-    padding-top: 12px;
+    margin-top: 28px;
+    padding-top: 10px;
     text-align: center;
     color: #777;
     font-size: 12px;
@@ -184,7 +205,7 @@ tbody tr:nth-child(even) {
 
 .back-link {
     display: inline-block;
-    margin-top: 18px;
+    margin-top: 14px;
     color: #173b63;
     text-decoration: none;
 }
@@ -193,42 +214,82 @@ tbody tr:nth-child(even) {
     text-decoration: underline;
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 8px;
-    }
-
+@media (max-width: 700px) {
     .page {
-        padding: 12px;
+        padding: 8px 5px 16px;
     }
 
-    .site-header h1 {
-        font-size: 22px;
+    .game-header {
+        grid-template-columns: 75px 1fr 75px;
+        min-height: 105px;
     }
 
-    .scoreboard {
-        gap: 6px;
+    .team-logo img {
+        width: 70px;
+        height: 70px;
     }
 
-    .team-score img {
-        width: 48px;
-        height: 48px;
+    .game-title {
+        font-size: 14px;
+        margin-bottom: 14px;
     }
 
-    .team-score .team-name {
-        font-size: 16px;
+    .matchup {
+        font-size: 15px;
+        margin-bottom: 10px;
     }
 
-    .team-score .points {
-        font-size: 25px;
+    .game-date {
+        font-size: 13px;
     }
 
-    table {
+    .coaches {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .scoring-table {
         font-size: 11px;
     }
 
-    th, td {
-        padding: 4px 3px;
+    .scoring-table td {
+        padding: 3px 2px;
+    }
+
+    .scoring-table .scoring-team {
+        width: 48px;
+    }
+
+    .scoring-table .score {
+        width: 30px;
+    }
+
+    .team-statistics {
+        font-size: 13px;
+    }
+
+    .offense-grid {
+        column-gap: 8px;
+        row-gap: 12px;
+    }
+
+    .team-section-title {
+        font-size: 13px;
+    }
+
+    .player-table {
+        font-size: 11px;
+    }
+
+    .player-table th,
+    .player-table td {
+        padding: 3px 2px;
+    }
+}
+
+@media (max-width: 420px) {
+    .offense-grid {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -238,186 +299,244 @@ tbody tr:nth-child(even) {
 
 <div class="page">
 
-<header class="site-header">
-    <h1>
-        <a href="../index.html">College Football Playoff History</a>
-    </h1>
-    <p>Historical College Football Playoff Box Scores</p>
+<header class="game-header">
+
+    <div class="team-logo">
+        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/84.png" alt="Indiana Hoosiers logo">
+    </div>
+
+    <div class="game-heading">
+        <div class="game-title">2024 College Football Playoff</div>
+        <div class="matchup">Indiana Hoosiers vs. Notre Dame Fighting Irish</div>
+        <div class="game-date">December 20, 2024</div>
+    </div>
+
+    <div class="team-logo">
+        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/87.png" alt="Notre Dame Fighting Irish logo">
+    </div>
+
 </header>
 
-<div class="game-heading">
-    <div class="round">College Football Playoff First Round Presented by Allstate</div>
-    <h2>Indiana Hoosiers vs. Notre Dame Fighting Irish</h2>
-    <div class="date">December 20, 2024 | Notre Dame Stadium</div>
-</div>
-
-<div class="scoreboard">
-
-    <div class="team-score" style="border-top: 5px solid #990000;">
-        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/84.png" alt="Indiana Hoosiers logo">
-        <div class="team-name">Indiana Hoosiers</div>
-        <div class="record"></div>
-        <div class="points">17</div>
+<div class="coaches">
+    <div class="coach-column">
+        <div>IU &nbsp; HC: —</div>
+        <div>ND &nbsp; HC: —</div>
     </div>
 
-    <div class="team-score" style="border-top: 5px solid #0c2340;">
-        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/87.png" alt="Notre Dame Fighting Irish logo">
-        <div class="team-name">Notre Dame Fighting Irish</div>
-        <div class="record"></div>
-        <div class="points">27</div>
+    <div class="coach-column">
+        <div>OC: —</div>
+        <div>OC: —</div>
     </div>
 
+    <div class="coach-column">
+        <div>DC: —</div>
+        <div>DC: —</div>
+    </div>
 </div>
 
-<section class="section">
-    <h3>Scoring Summary</h3>
-    <table class="scoring-table">
-        <thead>
-            <tr>
-                <th>Quarter</th>
-                <th>IU</th>
-                <th>ND</th>
-                <th>Team</th>
-                <th>Scoring Play</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Q1</td><td>0</td><td>7</td><td>ND</td><td>10:57 – Jeremiyah Love 98 Yd Run (Mitch Jeter Kick)</td></tr>
-<tr><td>Q2</td><td>0</td><td>14</td><td>ND</td><td>12:52 – Jayden Thomas 5 Yd pass from Riley Leonard (Mitch Jeter Kick)</td></tr>
-<tr><td>Q2</td><td>3</td><td>14</td><td>IU</td><td>3:26 – Nicolas Radicic 34 Yd Field Goal</td></tr>
-<tr><td>Q2</td><td>3</td><td>17</td><td>ND</td><td>0:07 – Mitch Jeter 49 Yd Field Goal</td></tr>
-<tr><td>Q3</td><td>3</td><td>20</td><td>ND</td><td>4:21 – Mitch Jeter 33 Yd Field Goal</td></tr>
-<tr><td>Q4</td><td>3</td><td>27</td><td>ND</td><td>4:50 – Riley Leonard 1 Yd Run (Mitch Jeter Kick)</td></tr>
-<tr><td>Q4</td><td>11</td><td>27</td><td>IU</td><td>1:27 – Myles Price 7 Yd pass from Kurtis Rourke (Kurtis Rourke Pass to Elijah Sarratt for Two-Point Conversion)</td></tr>
-<tr><td>Q4</td><td>17</td><td>27</td><td>IU</td><td>0:25 – Omar Cooper Jr. 23 Yd pass from Kurtis Rourke (Two-Point Pass Conversion Failed)</td></tr>
-        </tbody>
-        <tfoot>
-            <tr>
-                <th>Final</th>
-                <th>17</th>
-                <th>27</th>
-                <th></th>
-                <th></th>
-            </tr>
-        </tfoot>
-    </table>
-</section>
+<table class="scoring-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th class="score-heading">IU</th>
+            <th class="score-heading">ND</th>
+        </tr>
+    </thead>
 
-<section class="section">
-    <h3>Team Statistics</h3>
-    <table class="team-comparison">
-        <thead>
-            <tr>
-                <th>IU</th>
-                <th>Statistic</th>
-                <th>ND</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>17</td><td>1st Downs</td><td>20</td></tr>
-<tr><td>4-12</td><td>3rd down efficiency</td><td>7-13</td></tr>
-<tr><td>1-1</td><td>4th down efficiency</td><td>0-0</td></tr>
-<tr><td>278</td><td>Total Yards</td><td>394</td></tr>
-<tr><td>215</td><td>Passing</td><td>201</td></tr>
-<tr><td>20/34</td><td>Comp/Att</td><td>23/32</td></tr>
-<tr><td>6.3</td><td>Yards per pass</td><td>6.3</td></tr>
-<tr><td>63</td><td>Rushing</td><td>193</td></tr>
-<tr><td>27</td><td>Rushing Attempts</td><td>35</td></tr>
-<tr><td>2.3</td><td>Yards per rush</td><td>5.5</td></tr>
-<tr><td>5-46</td><td>Penalties</td><td>6-35</td></tr>
-<tr><td>1</td><td>Turnovers</td><td>1</td></tr>
-<tr><td>0</td><td>Fumbles lost</td><td>0</td></tr>
-<tr><td>1</td><td>Interceptions thrown</td><td>1</td></tr>
-<tr><td>24:20</td><td>Possession</td><td>35:40</td></tr>
-        </tbody>
-    </table>
-</section>
+    <tbody>
+        <tr><td class="quarter">1st</td><td class="clock">10:57</td><td class="scoring-team" style="background:#0c2340;">ND</td><td class="play-description">Jeremiyah Love 98 Yd Run (Mitch Jeter Kick)</td><td class="score">0</td><td class="score">7</td></tr>
+<tr><td class="quarter">2nd</td><td class="clock">12:52</td><td class="scoring-team" style="background:#0c2340;">ND</td><td class="play-description">Jayden Thomas 5 Yd pass from Riley Leonard (Mitch Jeter Kick)</td><td class="score">0</td><td class="score">14</td></tr>
+<tr><td class="quarter">2nd</td><td class="clock">3:26</td><td class="scoring-team" style="background:#990000;">IU</td><td class="play-description">Nicolas Radicic 34 Yd Field Goal</td><td class="score">3</td><td class="score">14</td></tr>
+<tr><td class="quarter">2nd</td><td class="clock">0:07</td><td class="scoring-team" style="background:#0c2340;">ND</td><td class="play-description">Mitch Jeter 49 Yd Field Goal</td><td class="score">3</td><td class="score">17</td></tr>
+<tr><td class="quarter">3rd</td><td class="clock">4:21</td><td class="scoring-team" style="background:#0c2340;">ND</td><td class="play-description">Mitch Jeter 33 Yd Field Goal</td><td class="score">3</td><td class="score">20</td></tr>
+<tr><td class="quarter">4th</td><td class="clock">4:50</td><td class="scoring-team" style="background:#0c2340;">ND</td><td class="play-description">Riley Leonard 1 Yd Run (Mitch Jeter Kick)</td><td class="score">3</td><td class="score">27</td></tr>
+<tr><td class="quarter">4th</td><td class="clock">1:27</td><td class="scoring-team" style="background:#990000;">IU</td><td class="play-description">Myles Price 7 Yd pass from Kurtis Rourke (Kurtis Rourke Pass to Elijah Sarratt for Two-Point Conversion)</td><td class="score">11</td><td class="score">27</td></tr>
+<tr><td class="quarter">4th</td><td class="clock">0:25</td><td class="scoring-team" style="background:#990000;">IU</td><td class="play-description">Omar Cooper Jr. 23 Yd pass from Kurtis Rourke (Two-Point Pass Conversion Failed)</td><td class="score">17</td><td class="score">27</td></tr>
+    </tbody>
+</table>
 
-<section class="section">
-    <h3>Passing</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Player</th>
-                <th>Team</th>
-                <th>Cmp</th>
-                <th>Att</th>
-                <th>Yds</th>
-                <th>TD</th>
-                <th>INT</th>
-                <th>QBR</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Kurtis Rourke</td><td>IU</td><td>20</td><td>33</td><td>215</td><td>2</td><td>1</td><td>62.1</td></tr>
-<tr><td>Riley Leonard</td><td>ND</td><td>23</td><td>32</td><td>201</td><td>1</td><td>1</td><td>67.4</td></tr>
-        </tbody>
-    </table>
-</section>
+<table class="team-statistics">
+    <thead>
+        <tr>
+            <th style="background:#990000;">IU</th>
+            <th></th>
+            <th style="background:#0c2340;">ND</th>
+        </tr>
+    </thead>
 
-<section class="section">
-    <h3>Rushing</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Player</th>
-                <th>Team</th>
-                <th>Att</th>
-                <th>Yds</th>
-                <th>Avg</th>
-                <th>TD</th>
-                <th>Long</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Justice Ellison</td><td>IU</td><td>11</td><td>37</td><td>3.4</td><td>0</td><td>15</td></tr>
-<tr><td>Ty Son Lawton</td><td>IU</td><td>10</td><td>34</td><td>3.4</td><td>0</td><td>22</td></tr>
-<tr><td>Myles Price</td><td>IU</td><td>1</td><td>2</td><td>2.0</td><td>0</td><td>2</td></tr>
-<tr><td>Kurtis Rourke</td><td>IU</td><td>5</td><td>-10</td><td>-2.0</td><td>0</td><td>7</td></tr>
-<tr><td>Jeremiyah Love</td><td>ND</td><td>8</td><td>108</td><td>13.5</td><td>1</td><td>98</td></tr>
-<tr><td>Jadarian Price</td><td>ND</td><td>11</td><td>32</td><td>2.9</td><td>0</td><td>20</td></tr>
-<tr><td>Riley Leonard</td><td>ND</td><td>11</td><td>30</td><td>2.7</td><td>1</td><td>8</td></tr>
-<tr><td>Aneyas Williams</td><td>ND</td><td>4</td><td>24</td><td>6.0</td><td>0</td><td>12</td></tr>
-        </tbody>
-    </table>
-</section>
+    <tbody>
+        <tr><td>17</td><td class="stat-label">1st Downs</td><td>20</td></tr>
+<tr><td>4-12</td><td class="stat-label">3rd down efficiency</td><td>7-13</td></tr>
+<tr><td>1-1</td><td class="stat-label">4th down efficiency</td><td>0-0</td></tr>
+<tr><td>278</td><td class="stat-label">Total Yards</td><td>394</td></tr>
+<tr><td>215</td><td class="stat-label">Passing</td><td>201</td></tr>
+<tr><td>20/34</td><td class="stat-label">Comp/Att</td><td>23/32</td></tr>
+<tr><td>6.3</td><td class="stat-label">Yards per pass</td><td>6.3</td></tr>
+<tr><td>63</td><td class="stat-label">Rushing</td><td>193</td></tr>
+<tr><td>27</td><td class="stat-label">Rushing Attempts</td><td>35</td></tr>
+<tr><td>2.3</td><td class="stat-label">Yards per rush</td><td>5.5</td></tr>
+<tr><td>5-46</td><td class="stat-label">Penalties</td><td>6-35</td></tr>
+<tr><td>1</td><td class="stat-label">Turnovers</td><td>1</td></tr>
+<tr><td>0</td><td class="stat-label">Fumbles lost</td><td>0</td></tr>
+<tr><td>1</td><td class="stat-label">Interceptions thrown</td><td>1</td></tr>
+<tr><td>24:20</td><td class="stat-label">Possession</td><td>35:40</td></tr>
+    </tbody>
+</table>
 
-<section class="section">
-    <h3>Receiving</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>Player</th>
-                <th>Team</th>
-                <th>Rec</th>
-                <th>Yds</th>
-                <th>Avg</th>
-                <th>TD</th>
-                <th>Long</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Elijah Sarratt</td><td>IU</td><td>4</td><td>67</td><td>16.8</td><td>0</td><td>28</td></tr>
-<tr><td>Myles Price</td><td>IU</td><td>5</td><td>56</td><td>11.2</td><td>1</td><td>17</td></tr>
-<tr><td>Ke&#x27;Shawn Williams</td><td>IU</td><td>5</td><td>45</td><td>9.0</td><td>0</td><td>16</td></tr>
-<tr><td>Omar Cooper Jr.</td><td>IU</td><td>1</td><td>23</td><td>23.0</td><td>1</td><td>23</td></tr>
-<tr><td>Ty Son Lawton</td><td>IU</td><td>1</td><td>10</td><td>10.0</td><td>0</td><td>10</td></tr>
-<tr><td>Zach Horton</td><td>IU</td><td>1</td><td>7</td><td>7.0</td><td>0</td><td>7</td></tr>
-<tr><td>Justice Ellison</td><td>IU</td><td>2</td><td>6</td><td>3.0</td><td>0</td><td>7</td></tr>
-<tr><td>Miles Cross</td><td>IU</td><td>1</td><td>1</td><td>1.0</td><td>0</td><td>1</td></tr>
-<tr><td>Jordan Faison</td><td>ND</td><td>7</td><td>89</td><td>12.7</td><td>0</td><td>44</td></tr>
-<tr><td>Beaux Collins</td><td>ND</td><td>2</td><td>18</td><td>9.0</td><td>0</td><td>10</td></tr>
-<tr><td>Jeremiyah Love</td><td>ND</td><td>2</td><td>18</td><td>9.0</td><td>0</td><td>10</td></tr>
-<tr><td>Mitchell Evans</td><td>ND</td><td>2</td><td>17</td><td>8.5</td><td>0</td><td>9</td></tr>
-<tr><td>Aneyas Williams</td><td>ND</td><td>4</td><td>15</td><td>3.8</td><td>0</td><td>9</td></tr>
-<tr><td>Jayden Thomas</td><td>ND</td><td>2</td><td>13</td><td>6.5</td><td>1</td><td>8</td></tr>
-<tr><td>Kris Mitchell</td><td>ND</td><td>1</td><td>11</td><td>11.0</td><td>0</td><td>11</td></tr>
-<tr><td>Jadarian Price</td><td>ND</td><td>1</td><td>8</td><td>8.0</td><td>0</td><td>8</td></tr>
-<tr><td>Jaden Greathouse</td><td>ND</td><td>1</td><td>8</td><td>8.0</td><td>0</td><td>8</td></tr>
-<tr><td>Eli Raridon</td><td>ND</td><td>1</td><td>4</td><td>4.0</td><td>0</td><td>4</td></tr>
-        </tbody>
-    </table>
-</section>
+<div class="offense-grid">
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#990000;">
+            Indiana Hoosiers Passing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Cmp-Att</th>
+                    <th>Comp%</th>
+                    <th>Yds</th>
+                    <th>TD-INT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Kurtis Rourke</td><td>20/33</td><td>60.6%</td><td>215</td><td>2-1</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#0c2340;">
+            Notre Dame Fighting Irish Passing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Cmp-Att</th>
+                    <th>Comp%</th>
+                    <th>Yds</th>
+                    <th>TD-INT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Riley Leonard</td><td>23/32</td><td>71.9%</td><td>201</td><td>1-1</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#990000;">
+            Indiana Hoosiers Rushing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Att</th>
+                    <th>Yards</th>
+                    <th>Yds/Att</th>
+                    <th>TD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Justice Ellison</td><td>11</td><td>37</td><td>3.4</td><td>0</td></tr>
+<tr><td>Ty Son Lawton</td><td>10</td><td>34</td><td>3.4</td><td>0</td></tr>
+<tr><td>Myles Price</td><td>1</td><td>2</td><td>2.0</td><td>0</td></tr>
+<tr><td>Kurtis Rourke</td><td>5</td><td>-10</td><td>-2.0</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#0c2340;">
+            Notre Dame Fighting Irish Rushing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Att</th>
+                    <th>Yards</th>
+                    <th>Yds/Att</th>
+                    <th>TD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Jeremiyah Love</td><td>8</td><td>108</td><td>13.5</td><td>1</td></tr>
+<tr><td>Jadarian Price</td><td>11</td><td>32</td><td>2.9</td><td>0</td></tr>
+<tr><td>Riley Leonard</td><td>11</td><td>30</td><td>2.7</td><td>1</td></tr>
+<tr><td>Aneyas Williams</td><td>4</td><td>24</td><td>6.0</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#990000;">
+            Indiana Hoosiers Receiving
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Rec</th>
+                    <th>Yards</th>
+                    <th>TD</th>
+                    <th>Long</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Elijah Sarratt</td><td>4</td><td>67</td><td>0</td><td>28</td></tr>
+<tr><td>Myles Price</td><td>5</td><td>56</td><td>1</td><td>17</td></tr>
+<tr><td>Ke&#x27;Shawn Williams</td><td>5</td><td>45</td><td>0</td><td>16</td></tr>
+<tr><td>Omar Cooper Jr.</td><td>1</td><td>23</td><td>1</td><td>23</td></tr>
+<tr><td>Ty Son Lawton</td><td>1</td><td>10</td><td>0</td><td>10</td></tr>
+<tr><td>Zach Horton</td><td>1</td><td>7</td><td>0</td><td>7</td></tr>
+<tr><td>Justice Ellison</td><td>2</td><td>6</td><td>0</td><td>7</td></tr>
+<tr><td>Miles Cross</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#0c2340;">
+            Notre Dame Fighting Irish Receiving
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Rec</th>
+                    <th>Yards</th>
+                    <th>TD</th>
+                    <th>Long</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Jordan Faison</td><td>7</td><td>89</td><td>0</td><td>44</td></tr>
+<tr><td>Beaux Collins</td><td>2</td><td>18</td><td>0</td><td>10</td></tr>
+<tr><td>Jeremiyah Love</td><td>2</td><td>18</td><td>0</td><td>10</td></tr>
+<tr><td>Mitchell Evans</td><td>2</td><td>17</td><td>0</td><td>9</td></tr>
+<tr><td>Aneyas Williams</td><td>4</td><td>15</td><td>0</td><td>9</td></tr>
+<tr><td>Jayden Thomas</td><td>2</td><td>13</td><td>1</td><td>8</td></tr>
+<tr><td>Kris Mitchell</td><td>1</td><td>11</td><td>0</td><td>11</td></tr>
+<tr><td>Jadarian Price</td><td>1</td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>Jaden Greathouse</td><td>1</td><td>8</td><td>0</td><td>8</td></tr>
+<tr><td>Eli Raridon</td><td>1</td><td>4</td><td>0</td><td>4</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>
 
 <div class="footer">
     College Football Playoff History
