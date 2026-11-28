@@ -1,0 +1,38 @@
+
+name: Add College Football Playoff Game
+
+on:
+  workflow_dispatch:
+    inputs:
+      espn_url:
+        description: "Paste the ESPN game URL"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  add-game:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download game data
+        run: |
+          python scripts/add_game.py "${{ inputs.espn_url }}"
+
+      - name: Commit archived game data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/games/
+          git diff --cached --quiet || git commit -m "Add archived playoff game"
+          git push
