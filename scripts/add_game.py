@@ -205,6 +205,7 @@ def make_scoring_rows(data, away_abbr, away_color, home_color):
     return "\n".join(rows)
 
 
+
 def make_team_stats_rows(away, home):
     away_stats = {
         stat.get("name"): stat
@@ -218,7 +219,27 @@ def make_team_stats_rows(away, home):
 
     rows = []
 
+    # Combine interceptions and fumbles lost into one turnover row.
+    away_interceptions = int(away_stats.get("interceptions", {}).get("displayValue", 0))
+    away_fumbles = int(away_stats.get("fumblesLost", {}).get("displayValue", 0))
+
+    home_interceptions = int(home_stats.get("interceptions", {}).get("displayValue", 0))
+    home_fumbles = int(home_stats.get("fumblesLost", {}).get("displayValue", 0))
+
+    away_turnovers = (
+        f"{away_interceptions + away_fumbles} "
+        f"({away_interceptions}-{away_fumbles})"
+    )
+
+    home_turnovers = (
+        f"{home_interceptions + home_fumbles} "
+        f"({home_interceptions}-{home_fumbles})"
+    )
+
     for name, away_stat in away_stats.items():
+        if name in ("interceptions", "fumblesLost", "turnovers"):
+            continue
+
         home_stat = home_stats.get(name)
 
         if home_stat is None:
@@ -236,7 +257,17 @@ def make_team_stats_rows(away, home):
             "</tr>"
         )
 
+    # Add the combined turnover row.
+    rows.append(
+        "<tr>"
+        f"<td>{safe(away_turnovers)}</td>"
+        '<td class="stat-label">Turnovers (INT-FUM)</td>'
+        f"<td>{safe(home_turnovers)}</td>"
+        "</tr>"
+    )
+
     return "\n".join(rows)
+
 
 
 def get_player_sections(data):
