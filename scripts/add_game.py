@@ -1,112 +1,398 @@
-
 import json
 import re
 import sys
+import html
 import urllib.request
 from pathlib import Path
-from datetime import datetime, timezone
-from urllib.parse import urlparse, parse_qs
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-# Repository locations
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data" / "games"
+TEMPLATE_FILE = ROOT / "templates" / "boxscore.html"
+OUTPUT_DIR = ROOT / "games"
 
-ESPN_API = (
-    "https://site.api.espn.com/apis/site/v2/"
-    "sports/football/college-football/summary"
+ESPN_SUMMARY_URL = (
+    "https://site.api.espn.com/apis/site/v2/sports/"
+    "football/college-football/summary?event={}"
 )
 
 
+def safe(value):
+    """Escape text before inserting it into HTML."""
+    if value is None:
+        return ""
+    return html.escape(str(value))
+
+
+def slugify(value):
+    value = str(value).lower()
+    value = re.sub(r"[^a-z0-9]+", "-", value)
+    return value.strip("-")
+
+
 def get_game_id(url):
-    """Extract the ESPN game ID from an ESPN game URL."""
+    match = re.search(r"/gameId/(\d+)", url)
+    if not match:
+        match = re.search(r"[?&]gameId=(\d+)", url)
 
-    parsed = urlparse(url)
-    query = parse_qs(parsed.query)
+    if not match:
+        raise ValueError("Could not find an ESPN game ID in that URL.")
 
-    # ESPN game pages commonly use /gameId/123456789
-    match = re.search(r"/gameId/(\d+)", parsed.path)
-
-    if match:
-        return match.group(1)
-
-    # Also support URLs containing ?gameId=123456789
-    if "gameId" in query:
-        return query["gameId"][0]
-
-    raise ValueError("Could not find an ESPN game ID in that URL.")
+    return match.group(1)
 
 
-def download_game(game_id):
-    """Download the ESPN game summary."""
+def download_game(game_id, json_file):
+    """Download the ESPN JSON only if it is not already archived."""
+    if json_file.exists():
+        print(f"Using existing archived JSON: {json_file}")
+        with json_file.open(encoding="utf-8") as file:
+            return json.load(file)
 
-    url = f"{ESPN_API}?event={game_id}"
+    url = ESPN_SUMMARY_URL.format(game_id)
+    print(f"Downloading game {game_id} from ESPN...")
 
     request = urllib.request.Request(
         url,
-        headers={
-            "User-Agent": "Mozilla/5.0 CollegeFootballPlayoffHistory/1.0"
-        }
+        headers={"User-Agent": "Mozilla/5.0"}
     )
 
     with urllib.request.urlopen(request, timeout=30) as response:
-        if response.status != 200:
-            raise RuntimeError(
-                f"ESPN returned HTTP status {response.status}."
-            )
-
         data = json.loads(response.read().decode("utf-8"))
 
-    # Basic validation before saving anything
-    if not isinstance(data, dict) or not data.get("header"):
-        raise ValueError(
-            "ESPN did not return a valid game summary. Nothing was saved."
-        )
+    if not data.get("header") or not data.get("boxscore"):
+        raise ValueError("ESPN did not return the expected game data.")
 
+    json_file.parent.mkdir(parents=True, exist_ok=True)
+
+    with json_file.open("w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2, ensure_ascii=False)
+
+    print(f"Archived JSON: {json_file}")
     return data
 
 
-def save_game(game_id, data):
-    """Save a permanent copy of the ESPN response."""
+def get_team_data(data):
+    teams = {}
 
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    for item in data["boxscore"]["teams"]:
+        team = item["team"]
+        teams[team["abbreviation"]] = {
+            "team": team,
+            "statistics": item.get("statistics", [])
+        }
 
-    output_file = DATA_DIR / f"{game_id}.json"
+    competitors = data["header"]["competitions"][0]["competitors"]
+    scores = {}
 
-    # Never silently overwrite a previously archived game
-    if output_file.exists():
-        raise FileExistsError(
-            f"Game {game_id} is already archived: {output_file}"
+    for competitor in competitors:
+        abbreviation = competitor["team"]["abbreviation"]
+        scores[abbreviation] = competitor.get("score", "")
+
+    away = next(
+        item for item in competitors
+        if item.get("homeAway") == "away"
+    )
+    home = next(
+        item for item in competitors
+        if item.get("homeAway") == "home"
+    )
+
+    return (
+        teams[away["team"]["abbreviation"]],
+        teams[home["team"]["abbreviation"]],
+        scores
+    )
+
+
+def get_game_date(data):
+    date_string = data["header"]["competitions"][0]["date"]
+    date = datetime.fromisoformat(date_string.replace("Z", "+00:00"))
+
+    # Use the Eastern calendar date, matching the usual ESPN schedule date.
+    return date.astimezone(ZoneInfo("America/New_York")).strftime("%B %d, %Y")
+
+
+def make_scoring_rows(data, away_abbr, home_abbr):
+    rows = []
+
+    for play in data.get("scoringPlays", []):
+        period = play.get("period", {}).get("number", "")
+        clock = play.get("clock", {}).get("displayValue", "")
+        team = play.get("team", {}).get("abbreviation", "")
+        away_score = play.get("awayScore", "")
+        home_score = play.get("homeScore", "")
+        description = play.get("text", "")
+
+        if period:
+            quarter = f"Q{period}"
+        else:
+            quarter = ""
+
+        if clock:
+            description = f"{clock} – {description}"
+
+        rows.append(
+            "<tr>"
+            f"<td>{safe(quarter)}</td>"
+            f"<td>{safe(away_score)}</td>"
+            f"<td>{safe(home_score)}</td>"
+            f"<td>{safe(team)}</td>"
+            f"<td>{safe(description)}</td>"
+            "</tr>"
         )
 
-    with output_file.open("w", encoding="utf-8") as file:
-        json.dump(data, file, indent=2, ensure_ascii=False)
+    return "\n".join(rows) or (
+        '<tr><td colspan="5">Scoring information unavailable</td></tr>'
+    )
 
-    print(f"Game data saved: {output_file}")
+
+def make_team_stats_rows(away, home):
+    away_stats = {
+        stat.get("name"): stat
+        for stat in away["statistics"]
+    }
+    home_stats = {
+        stat.get("name"): stat
+        for stat in home["statistics"]
+    }
+
+    rows = []
+
+    for name, away_stat in away_stats.items():
+        home_stat = home_stats.get(name)
+        if not home_stat:
+            continue
+
+        label = away_stat.get("label", name)
+        away_value = away_stat.get("displayValue", "")
+        home_value = home_stat.get("displayValue", "")
+
+        rows.append(
+            "<tr>"
+            f"<td>{safe(away_value)}</td>"
+            f"<td>{safe(label)}</td>"
+            f"<td>{safe(home_value)}</td>"
+            "</tr>"
+        )
+
+    return "\n".join(rows)
+
+
+def get_player_sections(data):
+    sections = {}
+
+    for team_data in data["boxscore"]["players"]:
+        abbreviation = team_data["team"]["abbreviation"]
+
+        for section in team_data.get("statistics", []):
+            section_name = section.get("name")
+
+            if section_name in ("passing", "rushing", "receiving"):
+                sections.setdefault(section_name, [])
+                sections[section_name].append(
+                    (abbreviation, section)
+                )
+
+    return sections
+
+
+def make_passing_rows(sections):
+    rows = []
+
+    for abbreviation, section in sections.get("passing", []):
+        for player in section.get("athletes", []):
+            athlete = player.get("athlete", {})
+            name = athlete.get("displayName", "")
+
+            if not name or name.lower() == "team":
+                continue
+
+            stats = player.get("stats", [])
+            completions_attempts = stats[0] if len(stats) > 0 else ""
+            completions, attempts = "", ""
+
+            if "/" in str(completions_attempts):
+                completions, attempts = str(completions_attempts).split("/", 1)
+
+            values = [
+                name,
+                abbreviation,
+                completions,
+                attempts,
+                stats[1] if len(stats) > 1 else "",
+                stats[3] if len(stats) > 3 else "",
+                stats[4] if len(stats) > 4 else "",
+                stats[5] if len(stats) > 5 else ""
+            ]
+
+            rows.append(
+                "<tr>" + "".join(
+                    f"<td>{safe(value)}</td>" for value in values
+                ) + "</tr>"
+            )
+
+    return "\n".join(rows)
+
+
+def make_rushing_rows(sections):
+    rows = []
+
+    for abbreviation, section in sections.get("rushing", []):
+        for player in section.get("athletes", []):
+            athlete = player.get("athlete", {})
+            name = athlete.get("displayName", "")
+
+            if not name or name.lower() == "team":
+                continue
+
+            stats = player.get("stats", [])
+            values = [
+                name,
+                abbreviation,
+                stats[0] if len(stats) > 0 else "",
+                stats[1] if len(stats) > 1 else "",
+                stats[2] if len(stats) > 2 else "",
+                stats[3] if len(stats) > 3 else "",
+                stats[4] if len(stats) > 4 else ""
+            ]
+
+            rows.append(
+                "<tr>" + "".join(
+                    f"<td>{safe(value)}</td>" for value in values
+                ) + "</tr>"
+            )
+
+    return "\n".join(rows)
+
+
+def make_receiving_rows(sections):
+    rows = []
+
+    for abbreviation, section in sections.get("receiving", []):
+        for player in section.get("athletes", []):
+            athlete = player.get("athlete", {})
+            name = athlete.get("displayName", "")
+
+            if not name or name.lower() == "team":
+                continue
+
+            stats = player.get("stats", [])
+            values = [
+                name,
+                abbreviation,
+                stats[0] if len(stats) > 0 else "",
+                stats[1] if len(stats) > 1 else "",
+                stats[2] if len(stats) > 2 else "",
+                stats[3] if len(stats) > 3 else "",
+                stats[4] if len(stats) > 4 else ""
+            ]
+
+            rows.append(
+                "<tr>" + "".join(
+                    f"<td>{safe(value)}</td>" for value in values
+                ) + "</tr>"
+            )
+
+    return "\n".join(rows)
+
+
+def generate_boxscore(data, game_id):
+    if not TEMPLATE_FILE.exists():
+        raise FileNotFoundError(
+            f"Could not find the template: {TEMPLATE_FILE}"
+        )
+
+    away, home, scores = get_team_data(data)
+
+    away_team = away["team"]
+    home_team = home["team"]
+
+    away_abbr = away_team["abbreviation"]
+    home_abbr = home_team["abbreviation"]
+
+    season = data["header"]["season"]["year"]
+    away_slug = slugify(away_team.get("slug") or away_team["displayName"])
+    home_slug = slugify(home_team.get("slug") or home_team["displayName"])
+
+    filename = f"{away_slug}-{home_slug}-{season}.html"
+    output_file = OUTPUT_DIR / filename
+
+    if output_file.exists():
+        print(f"Box-score page already exists: {output_file}")
+        return
+
+    game_date = get_game_date(data)
+    game_note = data["header"].get("gameNote", "College Football Playoff")
+
+    sections = get_player_sections(data)
+
+    replacements = {
+        "{{GAME_TITLE}}": safe(
+            f"{away_team['displayName']} vs. {home_team['displayName']}"
+        ),
+        "{{PLAYOFF_ROUND}}": safe(game_note),
+        "{{GAME_DATE}}": safe(game_date),
+        "{{GAME_BOWL}}": safe(
+            data.get("gameInfo", {}).get("venue", {}).get("fullName", "")
+        ),
+
+        "{{AWAY_COLOR}}": safe("#" + away_team.get("color", "990000")),
+        "{{AWAY_LOGO}}": safe(away_team.get("logo", "")),
+        "{{AWAY_TEAM}}": safe(away_team["displayName"]),
+        "{{AWAY_RECORD}}": "",
+        "{{AWAY_SCORE}}": safe(scores.get(away_abbr, "")),
+
+        "{{HOME_COLOR}}": safe("#" + home_team.get("color", "0c2340")),
+        "{{HOME_LOGO}}": safe(home_team.get("logo", "")),
+        "{{HOME_TEAM}}": safe(home_team["displayName"]),
+        "{{HOME_RECORD}}": "",
+        "{{HOME_SCORE}}": safe(scores.get(home_abbr, "")),
+
+        "{{AWAY_COACH}}": "",
+        "{{HOME_COACH}}": "",
+
+        "{{AWAY_ABBR}}": safe(away_abbr),
+        "{{HOME_ABBR}}": safe(home_abbr),
+
+        "{{SCORING_ROWS}}": make_scoring_rows(
+            data, away_abbr, home_abbr
+        ),
+        "{{TEAM_STATS_ROWS}}": make_team_stats_rows(away, home),
+        "{{PASSING_ROWS}}": make_passing_rows(sections),
+        "{{RUSHING_ROWS}}": make_rushing_rows(sections),
+        "{{RECEIVING_ROWS}}": make_receiving_rows(sections)
+    }
+
+    template = TEMPLATE_FILE.read_text(encoding="utf-8")
+
+    for placeholder, value in replacements.items():
+        template = template.replace(placeholder, value)
+
+    # Catch any placeholders that were accidentally left behind.
+    remaining = re.findall(r"\{\{[^{}]+\}\}", template)
+    if remaining:
+        raise ValueError(
+            "Unfilled template placeholders: " + ", ".join(remaining)
+        )
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_file.write_text(template, encoding="utf-8")
+
+    print(f"Created box-score page: {output_file}")
 
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python scripts/add_game.py ESPN_GAME_URL")
-        sys.exit(1)
+        raise ValueError("Please provide an ESPN game URL.")
 
     espn_url = sys.argv[1]
+    game_id = get_game_id(espn_url)
 
-    try:
-        game_id = get_game_id(espn_url)
+    json_file = DATA_DIR / f"{game_id}.json"
+    data = download_game(game_id, json_file)
 
-        print(f"ESPN game ID: {game_id}")
-        print("Downloading game information...")
-
-        data = download_game(game_id)
-
-        save_game(game_id, data)
-
-        print("Game data successfully archived.")
-        print("The original ESPN response has been preserved.")
-
-    except Exception as error:
-        print(f"ERROR: {error}")
-        sys.exit(1)
+    generate_boxscore(data, game_id)
 
 
 if __name__ == "__main__":
