@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,30 +165,12 @@ tbody tr:nth-child(even) {
     text-align: left;
 }
 
-.team-comparison td:first-child {
+.team-comparison td:nth-child(2) {
     font-weight: bold;
 }
 
 .player-name {
     font-weight: bold;
-}
-
-.coaches {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 20px;
-    border: 1px solid #ddd;
-    padding: 12px;
-}
-
-.coach {
-    text-align: center;
-}
-
-.coach strong {
-    display: block;
-    margin-bottom: 4px;
 }
 
 .footer {
@@ -249,10 +230,6 @@ tbody tr:nth-child(even) {
     th, td {
         padding: 4px 3px;
     }
-
-    .coaches {
-        grid-template-columns: 1fr;
-    }
 }
 </style>
 </head>
@@ -292,17 +269,6 @@ tbody tr:nth-child(even) {
 
 </div>
 
-<div class="coaches">
-    <div class="coach">
-        <strong>{{AWAY_TEAM}} Coach</strong>
-        {{AWAY_COACH}}
-    </div>
-    <div class="coach">
-        <strong>{{HOME_TEAM}} Coach</strong>
-        {{HOME_COACH}}
-    </div>
-</div>
-
 <section class="section">
     <h3>Scoring Summary</h3>
     <table class="scoring-table">
@@ -311,6 +277,7 @@ tbody tr:nth-child(even) {
                 <th>Quarter</th>
                 <th>{{AWAY_ABBR}}</th>
                 <th>{{HOME_ABBR}}</th>
+                <th>Team</th>
                 <th>Scoring Play</th>
             </tr>
         </thead>
@@ -323,6 +290,7 @@ tbody tr:nth-child(even) {
                 <th>{{AWAY_SCORE}}</th>
                 <th>{{HOME_SCORE}}</th>
                 <th></th>
+                <th></th>
             </tr>
         </tfoot>
     </table>
@@ -333,8 +301,8 @@ tbody tr:nth-child(even) {
     <table class="team-comparison">
         <thead>
             <tr>
-                <th>Statistic</th>
                 <th>{{AWAY_ABBR}}</th>
+                <th>Statistic</th>
                 <th>{{HOME_ABBR}}</th>
             </tr>
         </thead>
@@ -350,6 +318,7 @@ tbody tr:nth-child(even) {
         <thead>
             <tr>
                 <th>Player</th>
+                <th>Team</th>
                 <th>Cmp</th>
                 <th>Att</th>
                 <th>Yds</th>
@@ -370,6 +339,7 @@ tbody tr:nth-child(even) {
         <thead>
             <tr>
                 <th>Player</th>
+                <th>Team</th>
                 <th>Att</th>
                 <th>Yds</th>
                 <th>Avg</th>
@@ -389,6 +359,7 @@ tbody tr:nth-child(even) {
         <thead>
             <tr>
                 <th>Player</th>
+                <th>Team</th>
                 <th>Rec</th>
                 <th>Yds</th>
                 <th>Avg</th>
