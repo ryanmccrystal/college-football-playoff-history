@@ -390,13 +390,8 @@ def generate_boxscore(data, game_id):
 
     season = data["header"]["season"]["year"]
 
-    away_slug = slugify(
-        away_team.get("slug") or away_team["displayName"]
-    )
-
-    home_slug = slugify(
-        home_team.get("slug") or home_team["displayName"]
-    )
+    away_slug = slugify(away_team["location"])
+    home_slug = slugify(home_team["location"])
 
     filename = f"{away_slug}-{home_slug}-{season}.html"
     output_file = OUTPUT_DIR / filename
