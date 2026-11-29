@@ -136,10 +136,9 @@ def main():
 
         games.append(get_game_info(data, json_file.stem))
 
-    # Sort newest games first within each season.
+    # Sort earliest games first within each season.
     games.sort(
-        key=lambda game: game["date"],
-        reverse=True
+        key=lambda game: game["date"]
     )
 
     archive_html = ""
@@ -156,7 +155,7 @@ def main():
         ]
 
         next_year = str(season + 1)[-2:]
-        season_label = f"{season}–{next_year}"
+        season_label = str(season)
 
         archive_html += (
             f'\n        <div class="season-heading">'
