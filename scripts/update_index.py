@@ -61,8 +61,20 @@ def get_game_info(data, game_id):
 
     date_display = date.strftime("%B %-d, %Y")
 
-    away_logo = away_team.get("logo", "")
-    home_logo = home_team.get("logo", "")
+    def get_logo(team):
+        if team.get("logo"):
+            return team["logo"]
+    
+        logos = team.get("logos", [])
+    
+        if logos:
+            return logos[0].get("href", "")
+    
+        return ""
+    
+    
+    away_logo = get_logo(away_team)
+    home_logo = get_logo(home_team)
 
     # Use ESPN's competition note when available.
     notes = competition.get("notes", [])
