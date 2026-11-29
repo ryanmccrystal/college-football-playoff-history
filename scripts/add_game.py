@@ -263,6 +263,7 @@ def make_team_stats_rows(away, home):
         "rushingYards",
         "rushingAttempts",
         "yardsPerRushAttempt",
+        "yardsPerPass"
     }
 
     excluded_labels = {
@@ -271,6 +272,7 @@ def make_team_stats_rows(away, home):
         "Rushing",
         "Rushing Attempts",
         "Yards per Rush",
+        "Yards per Pass"
     }
 
     for name, away_stat in away_stats.items():
