@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Penn State Nittany Lions vs. Boise State Broncos - College Football Playoff History</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px 12px;
+    background: #fff;
+    color: #111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+}
+
+.page {
+    max-width: 1050px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 10px 18px 20px;
+}
+
+.game-header {
+    display: grid;
+    grid-template-columns: 150px 1fr 150px;
+    align-items: center;
+    text-align: center;
+    min-height: 135px;
+    margin-bottom: 18px;
+}
+
+.team-logo img {
+    width: 115px;
+    height: 105px;
+    object-fit: contain;
+}
+
+.game-title {
+    : 18px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.matchup {
+    : 18px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.game-date {
+    : 16px;
+}
+
+.coaches {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0 22px;
+    line-height: 1.5;
+}
+
+.coach-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.scoring-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 22px;
+    font-size: 16px;
+}
+
+.scoring-table th {
+    font-weight: normal;
+    text-align: center;
+    padding: 4px 5px;
+    border-bottom: 1px solid #bbb;
+}
+
+.scoring-table td {
+    padding: 3px 5px;
+    vertical-align: middle;
+}
+
+.scoring-table tbody tr:nth-child(even) {
+    background: #f7f7f7;
+}
+
+.scoring-table .quarter,
+.scoring-table .clock {
+    white-space: nowrap;
+    text-align: left;
+    width: 42px;
+}
+
+.scoring-table .scoring-team {
+    width: 65px;
+    text-align: center;
+    color: white;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.scoring-table .play-description {
+    text-align: left;
+}
+
+.scoring-table .score {
+    width: 45px;
+    text-align: center;
+}
+
+.scoring-table .score-heading {
+    font-weight: normal;
+    font-size: 16px;
+}
+
+.team-statistics {
+    width: 440px;
+    max-width: 100%;
+    margin: 0 auto 26px;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 16px;
+}
+
+.team-statistics th {
+    padding: 4px 8px;
+    color: white;
+    font-weight: normal;
+}
+
+.team-statistics td {
+    padding: 3px 8px;
+    text-align: center;
+}
+
+.team-statistics .stat-label {
+    white-space: nowrap;
+    width: 45%;
+}
+
+.offense-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 14px;
+}
+
+.offense-section {
+    min-width: 0;
+}
+
+.team-section-title {
+    color: white;
+    padding: 3px 6px;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.player-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.player-table th {
+    font-weight: normal;
+    text-align: center;
+    padding: 3px 4px;
+    white-space: nowrap;
+}
+
+.player-table td {
+    padding: 3px 4px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.player-table th:first-child,
+.player-table td:first-child {
+    text-align: left;
+    white-space: normal;
+}
+
+.footer {
+    border-top: 1px solid #ccc;
+    margin-top: 28px;
+    padding-top: 10px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #173b63;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .page {
+        padding: 8px 5px 16px;
+    }
+
+    .game-header {
+        grid-template-columns: 75px 1fr 75px;
+        min-height: 105px;
+    }
+
+    .team-logo img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .game-title {
+        font-size: 14px;
+        margin-bottom: 14px;
+    }
+
+    .matchup {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .game-date {
+        font-size: 13px;
+    }
+
+    .coaches {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .scoring-table {
+        font-size: 11px;
+    }
+
+    .scoring-table td {
+        padding: 3px 2px;
+    }
+
+    .scoring-table .scoring-team {
+        width: 48px;
+    }
+
+    .scoring-table .score {
+        width: 30px;
+    }
+
+    .team-statistics {
+        font-size: 13px;
+    }
+
+    .offense-grid {
+        column-gap: 8px;
+        row-gap: 12px;
+    }
+
+    .team-section-title {
+        font-size: 13px;
+    }
+
+    .player-table {
+        font-size: 11px;
+    }
+
+    .player-table th,
+    .player-table td {
+        padding: 3px 2px;
+    }
+}
+
+@media (max-width: 420px) {
+    .offense-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header class="game-header">
+
+    <div class="team-logo">
+        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/213.png" alt="Penn State Nittany Lions logo">
+    </div>
+
+    <div class="game-heading">
+        <div class="game-title">2024 College Football Playoff</div>
+        <div class="matchup">Penn State Nittany Lions vs. Boise State Broncos</div>
+        <div class="game-date">December 31, 2024</div>
+    </div>
+
+    <div class="team-logo">
+        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/68.png" alt="Boise State Broncos logo">
+    </div>
+
+</header>
+
+<div class="coaches">
+    <div class="coach-column">
+        <div>PSU &nbsp; HC: —</div>
+        <div>BOIS &nbsp; HC: —</div>
+    </div>
+
+    <div class="coach-column">
+        <div>OC: —</div>
+        <div>OC: —</div>
+    </div>
+
+    <div class="coach-column">
+        <div>DC: —</div>
+        <div>DC: —</div>
+    </div>
+</div>
+
+<table class="scoring-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th class="score-heading">PSU</th>
+            <th class="score-heading">BOIS</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr><td class="quarter">1st</td><td class="clock">6:40</td><td class="scoring-team" style="background:#00265D;">PSU</td><td class="play-description">Tyler Warren 11 Yd pass from Drew Allar (Ryan Barker Kick)</td><td class="score">7</td><td class="score">0</td></tr>
+<tr><td class="quarter">1st</td><td class="clock">3:35</td><td class="scoring-team" style="background:#00265D;">PSU</td><td class="play-description">Omari Evans 38 Yd pass from Drew Allar (Ryan Barker Kick)</td><td class="score">14</td><td class="score">0</td></tr>
+<tr><td class="quarter">2nd</td><td class="clock">8:41</td><td class="scoring-team" style="background:#0033a0;">BOIS</td><td class="play-description">Tyler Crowe 8 Yd Run (Jonah Dalmas Kick)</td><td class="score">14</td><td class="score">7</td></tr>
+<tr><td class="quarter">2nd</td><td class="clock">0:00</td><td class="scoring-team" style="background:#00265D;">PSU</td><td class="play-description">Ryan Barker 40 Yd Field Goal</td><td class="score">17</td><td class="score">7</td></tr>
+<tr><td class="quarter">3rd</td><td class="clock">11:38</td><td class="scoring-team" style="background:#0033a0;">BOIS</td><td class="play-description">Matt Lauter 53 Yd pass from Maddux Madsen (Jonah Dalmas Kick)</td><td class="score">17</td><td class="score">14</td></tr>
+<tr><td class="quarter">3rd</td><td class="clock">7:22</td><td class="scoring-team" style="background:#00265D;">PSU</td><td class="play-description">Tyler Warren 13 Yd pass from Drew Allar (Ryan Barker Kick)</td><td class="score">24</td><td class="score">14</td></tr>
+<tr><td class="quarter">4th</td><td class="clock">4:54</td><td class="scoring-team" style="background:#00265D;">PSU</td><td class="play-description">Nicholas Singleton 58 Yd Run (Ryan Barker Kick)</td><td class="score">31</td><td class="score">14</td></tr>
+    </tbody>
+</table>
+
+<table class="team-statistics">
+    <thead>
+        <tr>
+            <th style="background:#00265D;">PSU</th>
+            <th></th>
+            <th style="background:#0033a0;">BOIS</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr><td>21</td><td class="stat-label">1st Downs</td><td>24</td></tr>
+<tr><td>5-13</td><td class="stat-label">3rd down efficiency</td><td>8-16</td></tr>
+<tr><td>0-0</td><td class="stat-label">4th down efficiency</td><td>0-1</td></tr>
+<tr><td>387</td><td class="stat-label">Total Yards</td><td>412</td></tr>
+<tr><td>5.9</td><td class="stat-label">Yards/Play</td><td>5.5</td></tr>
+<tr><td>10-98</td><td class="stat-label">Penalties</td><td>13-90</td></tr>
+<tr><td>25:56</td><td class="stat-label">Possession</td><td>34:04</td></tr>
+<tr><td>1 (0-1)</td><td class="stat-label">Turnovers (INT-FUM)</td><td>4 (3-1)</td></tr>
+    </tbody>
+</table>
+
+<div class="offense-grid">
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#00265D;">
+            Penn State Nittany Lions Passing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Cmp-Att</th>
+                    <th>Comp%</th>
+                    <th>Yds</th>
+                    <th>TD-INT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Drew Allar</td><td>13/25</td><td>52.0%</td><td>171</td><td>3-0</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#0033a0;">
+            Boise State Broncos Passing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Cmp-Att</th>
+                    <th>Comp%</th>
+                    <th>Yds</th>
+                    <th>TD-INT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Maddux Madsen</td><td>23/35</td><td>65.7%</td><td>304</td><td>1-3</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#00265D;">
+            Penn State Nittany Lions Rushing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Att</th>
+                    <th>Yards</th>
+                    <th>Yds/Att</th>
+                    <th>TD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Kaytron Allen</td><td>17</td><td>134</td><td>7.9</td><td>0</td></tr>
+<tr><td>Nicholas Singleton</td><td>12</td><td>87</td><td>7.3</td><td>1</td></tr>
+<tr><td>Drew Allar</td><td>11</td><td>-4</td><td>-0.4</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#0033a0;">
+            Boise State Broncos Rushing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Att</th>
+                    <th>Yards</th>
+                    <th>Yds/Att</th>
+                    <th>TD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Ashton Jeanty</td><td>30</td><td>104</td><td>3.5</td><td>0</td></tr>
+<tr><td>Tyler Crowe</td><td>1</td><td>8</td><td>8.0</td><td>1</td></tr>
+<tr><td>Breezy Dubar</td><td>2</td><td>-1</td><td>-0.5</td><td>0</td></tr>
+<tr><td>Maddux Madsen</td><td>7</td><td>-3</td><td>-0.4</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#00265D;">
+            Penn State Nittany Lions Receiving
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Rec</th>
+                    <th>Yards</th>
+                    <th>TD</th>
+                    <th>Long</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Tyler Warren</td><td>6</td><td>63</td><td>2</td><td>17</td></tr>
+<tr><td>Omari Evans</td><td>2</td><td>55</td><td>1</td><td>38</td></tr>
+<tr><td>Harrison Wallace III</td><td>3</td><td>37</td><td>0</td><td>20</td></tr>
+<tr><td>Luke Reynolds</td><td>2</td><td>16</td><td>0</td><td>10</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#0033a0;">
+            Boise State Broncos Receiving
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Rec</th>
+                    <th>Yards</th>
+                    <th>TD</th>
+                    <th>Long</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Matt Lauter</td><td>4</td><td>96</td><td>1</td><td>53</td></tr>
+<tr><td>Cam Camper</td><td>3</td><td>66</td><td>0</td><td>45</td></tr>
+<tr><td>Prince Strachan</td><td>4</td><td>40</td><td>0</td><td>13</td></tr>
+<tr><td>Latrell Caples</td><td>4</td><td>30</td><td>0</td><td>17</td></tr>
+<tr><td>Matt Wagner</td><td>2</td><td>24</td><td>0</td><td>14</td></tr>
+<tr><td>Ashton Jeanty</td><td>3</td><td>22</td><td>0</td><td>18</td></tr>
+<tr><td>Austin Bolt</td><td>2</td><td>14</td><td>0</td><td>7</td></tr>
+<tr><td>Ben Ford</td><td>1</td><td>12</td><td>0</td><td>12</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<div class="footer">
+    College Football Playoff History
+    <br>
+    Historical game statistics and box scores
+</div>
+
+<a class="back-link" href="../index.html">&laquo; Back to Game Archive</a>
+
+</div>
+</body>
+</html>
