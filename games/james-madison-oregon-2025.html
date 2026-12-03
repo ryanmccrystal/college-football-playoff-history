@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>James Madison Dukes vs. Oregon Ducks - College Football Playoff History</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px 12px;
+    background: #fff;
+    color: #111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+}
+
+.page {
+    max-width: 1050px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 10px 18px 20px;
+}
+
+.game-header {
+    display: grid;
+    grid-template-columns: 150px 1fr 150px;
+    align-items: center;
+    text-align: center;
+    min-height: 135px;
+    margin-bottom: 18px;
+}
+
+.team-logo img {
+    width: 115px;
+    height: 105px;
+    object-fit: contain;
+}
+
+.game-title {
+    : 18px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.matchup {
+    : 18px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.game-date {
+    : 16px;
+}
+
+.coaches {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0 22px;
+    line-height: 1.5;
+}
+
+.coach-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.scoring-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 22px;
+    font-size: 16px;
+}
+
+.scoring-table th {
+    font-weight: normal;
+    text-align: center;
+    padding: 4px 5px;
+    border-bottom: 1px solid #bbb;
+}
+
+.scoring-table td {
+    padding: 3px 5px;
+    vertical-align: middle;
+}
+
+.scoring-table tbody tr:nth-child(even) {
+    background: #f7f7f7;
+}
+
+.scoring-table .quarter,
+.scoring-table .clock {
+    white-space: nowrap;
+    text-align: left;
+    width: 42px;
+}
+
+.scoring-table .scoring-team {
+    width: 65px;
+    text-align: center;
+    color: white;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.scoring-table .play-description {
+    text-align: left;
+}
+
+.scoring-table .score {
+    width: 45px;
+    text-align: center;
+}
+
+.scoring-table .score-heading {
+    font-weight: normal;
+    font-size: 16px;
+}
+
+.team-statistics {
+    width: 440px;
+    max-width: 100%;
+    margin: 0 auto 26px;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 16px;
+}
+
+.team-statistics th {
+    padding: 4px 8px;
+    color: white;
+    font-weight: normal;
+}
+
+.team-statistics td {
+    padding: 3px 8px;
+    text-align: center;
+}
+
+.team-statistics .stat-label {
+    white-space: nowrap;
+    width: 45%;
+}
+
+.offense-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    row-gap: 14px;
+}
+
+.offense-section {
+    min-width: 0;
+}
+
+.team-section-title {
+    color: white;
+    padding: 3px 6px;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.player-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.player-table th {
+    font-weight: normal;
+    text-align: center;
+    padding: 3px 4px;
+    white-space: nowrap;
+}
+
+.player-table td {
+    padding: 3px 4px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.player-table th:first-child,
+.player-table td:first-child {
+    text-align: left;
+    white-space: normal;
+}
+
+.footer {
+    border-top: 1px solid #ccc;
+    margin-top: 28px;
+    padding-top: 10px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #173b63;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .page {
+        padding: 8px 5px 16px;
+    }
+
+    .game-header {
+        grid-template-columns: 75px 1fr 75px;
+        min-height: 105px;
+    }
+
+    .team-logo img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .game-title {
+        font-size: 14px;
+        margin-bottom: 14px;
+    }
+
+    .matchup {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .game-date {
+        font-size: 13px;
+    }
+
+    .coaches {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .scoring-table {
+        font-size: 11px;
+    }
+
+    .scoring-table td {
+        padding: 3px 2px;
+    }
+
+    .scoring-table .scoring-team {
+        width: 48px;
+    }
+
+    .scoring-table .score {
+        width: 30px;
+    }
+
+    .team-statistics {
+        font-size: 13px;
+    }
+
+    .offense-grid {
+        column-gap: 8px;
+        row-gap: 12px;
+    }
+
+    .team-section-title {
+        font-size: 13px;
+    }
+
+    .player-table {
+        font-size: 11px;
+    }
+
+    .player-table th,
+    .player-table td {
+        padding: 3px 2px;
+    }
+}
+
+@media (max-width: 420px) {
+    .offense-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header class="game-header">
+
+    <div class="team-logo">
+        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/256.png" alt="James Madison Dukes logo">
+    </div>
+
+    <div class="game-heading">
+        <div class="game-title">2025 College Football Playoff</div>
+        <div class="matchup">James Madison Dukes vs. Oregon Ducks</div>
+        <div class="game-date">December 20, 2025</div>
+    </div>
+
+    <div class="team-logo">
+        <img src="https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png" alt="Oregon Ducks logo">
+    </div>
+
+</header>
+
+<div class="coaches">
+    <div class="coach-column">
+        <div>JMU &nbsp; HC: —</div>
+        <div>ORE &nbsp; HC: —</div>
+    </div>
+
+    <div class="coach-column">
+        <div>OC: —</div>
+        <div>OC: —</div>
+    </div>
+
+    <div class="coach-column">
+        <div>DC: —</div>
+        <div>DC: —</div>
+    </div>
+</div>
+
+<table class="scoring-table">
+    <thead>
+        <tr>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th class="score-heading">JMU</th>
+            <th class="score-heading">ORE</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr><td class="quarter">1st</td><td class="clock">13:17</td><td class="scoring-team" style="background:#00934b;">ORE</td><td class="play-description">Jamari Johnson 41 Yd pass from Dante Moore (Two-Point Run Conversion Failed)</td><td class="score">0</td><td class="score">6</td></tr>
+<tr><td class="quarter">1st</td><td class="clock">5:14</td><td class="scoring-team" style="background:#450084;">JMU</td><td class="play-description">Morgan Suarez 30 Yd Field Goal</td><td class="score">3</td><td class="score">6</td></tr>
+<tr><td class="quarter">1st</td><td class="clock">2:37</td><td class="scoring-team" style="background:#00934b;">ORE</td><td class="play-description">Dante Moore 5 Yd Run (Atticus Sappington Kick)</td><td class="score">3</td><td class="score">13</td></tr>
+<tr><td class="quarter">2nd</td><td class="clock">11:33</td><td class="scoring-team" style="background:#00934b;">ORE</td><td class="play-description">Dierre Hill Jr. 56 Yd Run (Atticus Sappington Kick)</td><td class="score">3</td><td class="score">20</td></tr>
+<tr><td class="quarter">2nd</td><td class="clock">9:18</td><td class="scoring-team" style="background:#00934b;">ORE</td><td class="play-description">Jeremiah McClellan 20 Yd pass from Dante Moore (Atticus Sappington Kick)</td><td class="score">3</td><td class="score">27</td></tr>
+<tr><td class="quarter">2nd</td><td class="clock">4:22</td><td class="scoring-team" style="background:#00934b;">ORE</td><td class="play-description">Malik Benson 46 Yd pass from Dante Moore (Gage Hurych Kick)</td><td class="score">3</td><td class="score">34</td></tr>
+<tr><td class="quarter">2nd</td><td class="clock">0:06</td><td class="scoring-team" style="background:#450084;">JMU</td><td class="play-description">Morgan Suarez 38 Yd Field Goal</td><td class="score">6</td><td class="score">34</td></tr>
+<tr><td class="quarter">3rd</td><td class="clock">12:08</td><td class="scoring-team" style="background:#450084;">JMU</td><td class="play-description">Nick DeGennaro 47 Yd pass from Alonza Barnett III (Morgan Suarez Kick)</td><td class="score">13</td><td class="score">34</td></tr>
+<tr><td class="quarter">3rd</td><td class="clock">10:24</td><td class="scoring-team" style="background:#00934b;">ORE</td><td class="play-description">Malik Benson 45 Yd pass from Dante Moore (Gage Hurych Kick)</td><td class="score">13</td><td class="score">41</td></tr>
+<tr><td class="quarter">3rd</td><td class="clock">7:05</td><td class="scoring-team" style="background:#00934b;">ORE</td><td class="play-description">Jayden Limar 15 Yd Return of Blocked Punt (Gage Hurych Kick)</td><td class="score">13</td><td class="score">48</td></tr>
+<tr><td class="quarter">3rd</td><td class="clock">1:15</td><td class="scoring-team" style="background:#450084;">JMU</td><td class="play-description">George Pettaway 24 Yd pass from Alonza Barnett III (Morgan Suarez Kick)</td><td class="score">20</td><td class="score">48</td></tr>
+<tr><td class="quarter">4th</td><td class="clock">10:26</td><td class="scoring-team" style="background:#450084;">JMU</td><td class="play-description">Lacota Dippre 2 Yd Run (Two-Point Pass Conversion Failed)</td><td class="score">26</td><td class="score">48</td></tr>
+<tr><td class="quarter">4th</td><td class="clock">4:22</td><td class="scoring-team" style="background:#00934b;">ORE</td><td class="play-description">Atticus Sappington 48 Yd Field Goal</td><td class="score">26</td><td class="score">51</td></tr>
+<tr><td class="quarter">4th</td><td class="clock">1:05</td><td class="scoring-team" style="background:#450084;">JMU</td><td class="play-description">Alonza Barnett III 1 Yd Run (Alonza Barnett III Pass to Nick DeGennaro for Two-Point Conversion)</td><td class="score">34</td><td class="score">51</td></tr>
+    </tbody>
+</table>
+
+<table class="team-statistics">
+    <thead>
+        <tr>
+            <th style="background:#450084;">JMU</th>
+            <th></th>
+            <th style="background:#00934b;">ORE</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr><td>23</td><td class="stat-label">1st Downs</td><td>22</td></tr>
+<tr><td>9-22</td><td class="stat-label">3rd down efficiency</td><td>3-6</td></tr>
+<tr><td>4-4</td><td class="stat-label">4th down efficiency</td><td>0-0</td></tr>
+<tr><td>509</td><td class="stat-label">Total Yards</td><td>514</td></tr>
+<tr><td>6.1</td><td class="stat-label">Yards/Play</td><td>9.7</td></tr>
+<tr><td>13-113</td><td class="stat-label">Penalties</td><td>5-71</td></tr>
+<tr><td>35:50</td><td class="stat-label">Possession</td><td>24:10</td></tr>
+<tr><td>0 (0-0)</td><td class="stat-label">Turnovers (INT-FUM)</td><td>2 (2-0)</td></tr>
+    </tbody>
+</table>
+
+<div class="offense-grid">
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#450084;">
+            James Madison Dukes Passing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Cmp-Att</th>
+                    <th>Comp%</th>
+                    <th>Yds</th>
+                    <th>TD-INT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Alonza Barnett III</td><td>23/48</td><td>47.9%</td><td>273</td><td>2-0</td></tr>
+<tr><td>Nick DeGennaro</td><td>1/1</td><td>100.0%</td><td>50</td><td>0-0</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#00934b;">
+            Oregon Ducks Passing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Cmp-Att</th>
+                    <th>Comp%</th>
+                    <th>Yds</th>
+                    <th>TD-INT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Dante Moore</td><td>19/27</td><td>70.4%</td><td>313</td><td>4-2</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#450084;">
+            James Madison Dukes Rushing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Att</th>
+                    <th>Yards</th>
+                    <th>Yds/Att</th>
+                    <th>TD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Wayne Knight</td><td>17</td><td>110</td><td>6.5</td><td>0</td></tr>
+<tr><td>Alonza Barnett III</td><td>12</td><td>45</td><td>3.8</td><td>1</td></tr>
+<tr><td>Lacota Dippre</td><td>2</td><td>18</td><td>9.0</td><td>1</td></tr>
+<tr><td>Jobi Malary</td><td>2</td><td>6</td><td>3.0</td><td>0</td></tr>
+<tr><td>Nick DeGennaro</td><td>1</td><td>5</td><td>5.0</td><td>0</td></tr>
+<tr><td>George Pettaway</td><td>1</td><td>2</td><td>2.0</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#00934b;">
+            Oregon Ducks Rushing
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Att</th>
+                    <th>Yards</th>
+                    <th>Yds/Att</th>
+                    <th>TD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Jordon Davison</td><td>10</td><td>90</td><td>9.0</td><td>0</td></tr>
+<tr><td>Dierre Hill Jr.</td><td>6</td><td>76</td><td>12.7</td><td>1</td></tr>
+<tr><td>Noah Whittington</td><td>4</td><td>24</td><td>6.0</td><td>0</td></tr>
+<tr><td>Jayden Limar</td><td>1</td><td>10</td><td>10.0</td><td>0</td></tr>
+<tr><td>Dante Moore</td><td>1</td><td>5</td><td>5.0</td><td>1</td></tr>
+<tr><td>Jay Harris</td><td>1</td><td>1</td><td>1.0</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#450084;">
+            James Madison Dukes Receiving
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Rec</th>
+                    <th>Yards</th>
+                    <th>TD</th>
+                    <th>Long</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Nick DeGennaro</td><td>5</td><td>90</td><td>1</td><td>47</td></tr>
+<tr><td>Landon Ellis</td><td>3</td><td>83</td><td>0</td><td>50</td></tr>
+<tr><td>Braeden Wisloski</td><td>6</td><td>52</td><td>0</td><td>32</td></tr>
+<tr><td>George Pettaway</td><td>2</td><td>37</td><td>1</td><td>24</td></tr>
+<tr><td>Jaylan Sanchez</td><td>2</td><td>36</td><td>0</td><td>28</td></tr>
+<tr><td>Wayne Knight</td><td>3</td><td>18</td><td>0</td><td>9</td></tr>
+<tr><td>Lacota Dippre</td><td>2</td><td>5</td><td>0</td><td>3</td></tr>
+<tr><td>Josh Phifer</td><td>1</td><td>2</td><td>0</td><td>2</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="offense-section">
+        <h3 class="team-section-title" style="background:#00934b;">
+            Oregon Ducks Receiving
+        </h3>
+
+        <table class="player-table">
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Rec</th>
+                    <th>Yards</th>
+                    <th>TD</th>
+                    <th>Long</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Malik Benson</td><td>5</td><td>119</td><td>2</td><td>46</td></tr>
+<tr><td>Jeremiah McClellan</td><td>6</td><td>83</td><td>1</td><td>22</td></tr>
+<tr><td>Jamari Johnson</td><td>1</td><td>41</td><td>1</td><td>41</td></tr>
+<tr><td>Dierre Hill Jr.</td><td>1</td><td>40</td><td>0</td><td>40</td></tr>
+<tr><td>Kenyon Sadiq</td><td>2</td><td>19</td><td>0</td><td>16</td></tr>
+<tr><td>Noah Whittington</td><td>1</td><td>12</td><td>0</td><td>12</td></tr>
+<tr><td>Dakorien Moore</td><td>1</td><td>5</td><td>0</td><td>5</td></tr>
+<tr><td>Jayden Limar</td><td>2</td><td>-6</td><td>0</td><td>0</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<div class="footer">
+    College Football Playoff History
+    <br>
+    Historical game statistics and box scores
+</div>
+
+<a class="back-link" href="../index.html">&laquo; Back to Game Archive</a>
+
+</div>
+</body>
+</html>
