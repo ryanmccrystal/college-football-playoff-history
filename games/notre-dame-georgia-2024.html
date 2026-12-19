@@ -194,6 +194,71 @@ body {
     white-space: normal;
 }
 
+.game-notes {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 2px solid #ccc;
+}
+
+.game-notes h2 {
+    font-size: 21px;
+    font-weight: normal;
+    margin: 0 0 12px;
+}
+
+.notes-content {
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 20px;
+}
+
+.notes-content ul {
+    padding-left: 25px;
+}
+
+.notes-content li {
+    margin-bottom: 5px;
+}
+
+.notes-editor {
+    margin-top: 15px;
+}
+
+.notes-editor textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: 12px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.notes-editor input {
+    padding: 8px;
+    font-size: 15px;
+    margin: 8px 0;
+    width: 100%;
+    max-width: 300px;
+}
+
+.notes-buttons {
+    margin-top: 10px;
+}
+
+.notes-buttons button {
+    padding: 7px 13px;
+    margin-right: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.notes-status {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
 .footer {
     border-top: 1px solid #ccc;
     margin-top: 28px;
@@ -532,14 +597,232 @@ body {
 
 </div>
 
-<div class="footer">
-    College Football Playoff History
-    <br>
-    Historical game statistics and box scores
-</div>
+<section class="game-notes">
+    <h2>Game Notes</h2>
+
+    <div class="notes-content" id="game-notes-content">
+        Loading notes...
+    </div>
+
+    <div class="notes-buttons">
+        <button type="button" id="edit-notes-button">
+            Edit Notes
+        </button>
+    </div>
+
+    <div class="notes-editor" id="notes-editor" hidden>
+
+        <textarea
+            id="notes-textarea"
+            placeholder="Write your game notes here. Use the bullet button to add bullet points."
+        ></textarea>
+
+        <div class="notes-buttons">
+            <button type="button" id="bullet-button">
+                Add Bullet Point
+            </button>
+
+            <button type="button" id="save-notes-button">
+                Save Notes
+            </button>
+
+            <button type="button" id="cancel-notes-button">
+                Cancel
+            </button>
+        </div>
+
+        <div>
+            <input
+                type="password"
+                id="notes-password"
+                placeholder="Editing password"
+                autocomplete="current-password"
+            >
+        </div>
+
+        <div class="notes-status" id="notes-status"></div>
+
+    </div>
+</section>
 
 <a class="back-link" href="../index.html">&laquo; Back to Game Archive</a>
 
 </div>
+
+<script>
+(function () {
+    const WORKER_URL =
+        "https://cfp-game-notes.ryanmccrystal.workers.dev";
+
+    const game = window.location.pathname
+        .split("/")
+        .pop()
+        .replace(/\.html$/, "");
+
+    const content = document.getElementById("game-notes-content");
+    const editor = document.getElementById("notes-editor");
+    const textarea = document.getElementById("notes-textarea");
+    const password = document.getElementById("notes-password");
+    const status = document.getElementById("notes-status");
+
+    const editButton = document.getElementById("edit-notes-button");
+    const saveButton = document.getElementById("save-notes-button");
+    const cancelButton = document.getElementById("cancel-notes-button");
+    const bulletButton = document.getElementById("bullet-button");
+
+    function escapeHTML(value) {
+        return value.replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function displayNotes(notes) {
+        if (!notes.trim()) {
+            content.textContent = "No notes have been added yet.";
+            return;
+        }
+
+        const lines = notes.split(/\r?\n/);
+        let output = "";
+        let inList = false;
+
+        lines.forEach(function (line) {
+            const bullet = line.match(/^\s*[-*•]\s+(.*)$/);
+
+            if (bullet) {
+                if (!inList) {
+                    output += "<ul>";
+                    inList = true;
+                }
+
+                output += "<li>" + escapeHTML(bullet[1]) + "</li>";
+            } else {
+                if (inList) {
+                    output += "</ul>";
+                    inList = false;
+                }
+
+                if (line.trim()) {
+                    output += "<p>" + escapeHTML(line) + "</p>";
+                }
+            }
+        });
+
+        if (inList) {
+            output += "</ul>";
+        }
+
+        content.innerHTML = output;
+    }
+
+    async function loadNotes() {
+        try {
+            const response = await fetch(
+                WORKER_URL + "?game=" + encodeURIComponent(game)
+            );
+
+            if (!response.ok) {
+                throw new Error("Could not load notes.");
+            }
+
+            const data = await response.json();
+
+            textarea.value = data.notes || "";
+            displayNotes(data.notes || "");
+
+        } catch (error) {
+            content.textContent = "Unable to load notes.";
+            console.error(error);
+        }
+    }
+
+    editButton.addEventListener("click", function () {
+        editor.hidden = false;
+        editButton.hidden = true;
+        status.textContent = "";
+        textarea.focus();
+    });
+
+    cancelButton.addEventListener("click", function () {
+        editor.hidden = true;
+        editButton.hidden = false;
+        password.value = "";
+        status.textContent = "";
+    });
+
+    bulletButton.addEventListener("click", function () {
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const before = textarea.value.substring(0, start);
+        const after = textarea.value.substring(end);
+
+        const prefix = start === 0 || before.endsWith("\n") ? "" : "\n";
+
+        textarea.value = before + prefix + "- " + after;
+
+        const cursor = start + prefix.length + 2;
+
+        textarea.focus();
+        textarea.setSelectionRange(cursor, cursor);
+    });
+
+    saveButton.addEventListener("click", async function () {
+        const notes = textarea.value;
+        const editingPassword = password.value;
+
+        if (!editingPassword) {
+            status.textContent = "Please enter your editing password.";
+            return;
+        }
+
+        saveButton.disabled = true;
+        status.textContent = "Saving notes...";
+
+        try {
+            const response = await fetch(
+                WORKER_URL + "?game=" + encodeURIComponent(game),
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        password: editingPassword,
+                        notes: notes
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Unable to save notes.");
+            }
+
+            displayNotes(notes);
+            editor.hidden = true;
+            editButton.hidden = false;
+            password.value = "";
+
+            status.textContent = "";
+            alert("Game notes saved successfully!");
+
+        } catch (error) {
+            status.textContent = error.message;
+        } finally {
+            saveButton.disabled = false;
+        }
+    });
+
+    loadNotes();
+})();
+</script>
+    
 </body>
 </html>
