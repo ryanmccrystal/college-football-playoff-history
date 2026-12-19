@@ -194,6 +194,33 @@ body {
     white-space: normal;
 }
 
+.game-notes {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 2px solid #ccc;
+}
+
+.game-notes h2 {
+    font-size: 21px;
+    font-weight: normal;
+    margin: 0 0 12px;
+}
+
+.notes-content {
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    min-height: 30px;
+}
+
+.notes-content ul {
+    padding-left: 25px;
+}
+
+.notes-content li {
+    margin-bottom: 5px;
+}
+
 .footer {
     border-top: 1px solid #ccc;
     margin-top: 28px;
@@ -494,6 +521,14 @@ body {
     </section>
 
 </div>
+
+<section class="game-notes">
+    <h2>Game Notes</h2>
+
+    <div class="notes-content" id="game-notes-content">
+        <!-- Published notes will appear here -->
+    </div>
+</section>
 
 <div class="footer">
     College Football Playoff History
